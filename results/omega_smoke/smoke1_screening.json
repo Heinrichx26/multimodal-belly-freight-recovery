@@ -1,0 +1,28 @@
+{
+  "usable": true,
+  "instance": {
+    "demands": 3,
+    "paths": 6,
+    "resources": 2
+  },
+  "scenario_count": 12,
+  "brute_force_objective": 7.200000000000001,
+  "extensive_objective": 7.200000000000001,
+  "benders_objective": 7.200000000000001,
+  "benders_iterations": 5,
+  "benders_feasibility_cuts": 28,
+  "benders_optimality_cuts": 12,
+  "dominance_pruned_path_count": 6,
+  "full_path_count": 9,
+  "short_deadline_max_recovery": 6.0,
+  "long_deadline_max_recovery": 6.0,
+  "nominal_budget_objective": 6.350000000000001,
+  "expanded_budget_objective": 7.200000000000001,
+  "checks": {
+    "exactness": true,
+    "dominance": true,
+    "target_monotonicity": true,
+    "deadline_monotonicity": true,
+    "budget_monotonicity": true
+  }
+}

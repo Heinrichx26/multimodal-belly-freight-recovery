@@ -1,0 +1,31 @@
+{
+  "file": "results/omega_air_case/full_year_2025.csv",
+  "row_count": 12,
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "checks": {
+    "row_count_matches_requested_months": true,
+    "all_requested_months_present_once": true,
+    "all_years_match": true,
+    "all_rows_marked_usable": true,
+    "all_solver_statuses_successful": true,
+    "all_objectives_agree": true,
+    "all_scenario_service_floors_met": true,
+    "all_solver_records_open": true,
+    "all_threshold_intervals_valid": true,
+    "all_network_counts_positive": true
+  },
+  "usable": true
+}

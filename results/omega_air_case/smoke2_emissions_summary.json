@@ -1,0 +1,44 @@
+{
+  "usable": true,
+  "metadata": {
+    "year": 2025,
+    "month": 1,
+    "flight_date": "2025-01-09",
+    "origin": "AUS",
+    "destination": "DFW",
+    "disrupted_carrier": "AA",
+    "cancelled_flights": 12,
+    "demand_short_tons": 0.08356786703601107,
+    "candidate_flights": 2,
+    "cost_basis": "kg CO2e per recovered short ton",
+    "air_cost_source": "OpenAP marginal kg CO2e per tonne-km; nearest distance bin and median aircraft model factor",
+    "ground_cost_source": "EPA GHG Emission Factors Hub 2025 medium- and heavy-duty truck short ton-mile factor"
+  },
+  "instance": {
+    "nodes": 50,
+    "arcs": 51,
+    "demands": 4,
+    "resources": 3,
+    "paths": 12,
+    "scenario_count": 16
+  },
+  "target": 0.8,
+  "extensive_objective": 2.4515875212331917,
+  "benders_objective": 2.451587521233192,
+  "objective_difference": 4.440892098500626e-16,
+  "minimum_recovery_rate": 0.7999999999999998,
+  "benders_iterations": 3,
+  "benders_feasibility_cuts": 16,
+  "benders_optimality_cuts": 16,
+  "solver": "HiGHS via scipy.optimize.milp",
+  "solver_version": "SciPy 1.17.1",
+  "checks": {
+    "data_episode_has_multiple_demands": true,
+    "data_episode_has_air_and_or_ground_paths": true,
+    "extensive_form_successful": true,
+    "benders_successful": true,
+    "objectives_agree": true,
+    "all_scenarios_meet_service_target": true,
+    "open_solver_recorded": true
+  }
+}

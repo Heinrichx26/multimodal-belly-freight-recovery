@@ -1,0 +1,35 @@
+{
+  "usable": true,
+  "row": {
+    "instance": "air_2025_01_20250109_AUS_DFW",
+    "demand_budget": 1.0,
+    "capacity_budget": 1.0,
+    "service_target": 0.8,
+    "capacity_factor": 1.0,
+    "scenario_count": 16,
+    "path_count": 12,
+    "resource_count": 3,
+    "extensive_success": true,
+    "extensive_objective": 2.4515875212331917,
+    "extensive_seconds": 0.029758800003037322,
+    "minimum_recovery_rate": 0.7999999999999998,
+    "meets_service_target": true,
+    "decomposition_checked": true,
+    "decomposition_success": true,
+    "decomposition_objective": 2.451587521233192,
+    "objective_difference": 4.440892098500626e-16,
+    "decomposition_seconds": 0.11041699999987031,
+    "usable": true,
+    "decomposition_iterations": 3,
+    "feasibility_cuts": 16,
+    "optimality_cuts": 16,
+    "solver": "HiGHS via scipy.optimize.milp",
+    "solver_version": "SciPy 1.17.1"
+  },
+  "checks": {
+    "extensive_success": true,
+    "decomposition_success": true,
+    "objectives_agree": true,
+    "service_target_met": true
+  }
+}

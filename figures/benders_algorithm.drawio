@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" modified="2026-08-03T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="benders-algorithm" name="Integer-master multi-cut Benders">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Start\nBuild paths and master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontSize=15;" vertex="1" parent="1"><mxGeometry x="540" y="30" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="master" value="Solve master\nResource units, reservations, theta" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6efe7;strokeColor=#4f7354;fontSize=15;" vertex="1" parent="1"><mxGeometry x="540" y="150" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="sub" value="Separate all scenario LPs\nEvaluate service and recourse cost" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7eadc;strokeColor=#986c3f;fontSize=15;" vertex="1" parent="1"><mxGeometry x="540" y="270" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="decision" value="All scenarios feasible and theta tight?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f4f1ea;strokeColor=#6b6258;fontSize=14;" vertex="1" parent="1"><mxGeometry x="515" y="390" width="270" height="100" as="geometry"/></mxCell>
+        <mxCell id="feas" value="Maximum-recovery dual\nAdd feasibility cut" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7eadc;strokeColor=#986c3f;fontSize=15;" vertex="1" parent="1"><mxGeometry x="160" y="560" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="opt" value="Recourse dual\nAdd multi-cut optimality cut" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7eadc;strokeColor=#986c3f;fontSize=15;" vertex="1" parent="1"><mxGeometry x="860" y="560" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="end" value="Return exact solution\nLower bound equals evaluated upper bound" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontSize=15;" vertex="1" parent="1"><mxGeometry x="540" y="720" width="220" height="80" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="start" target="master"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="master" target="sub"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="sub" target="decision"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="infeasible" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;fontSize=13;" edge="1" parent="1" source="decision" target="feas"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="feasible but loose" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;fontSize=13;" edge="1" parent="1" source="decision" target="opt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;fontSize=13;" edge="1" parent="1" source="decision" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="feas" target="master"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="opt" target="master"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

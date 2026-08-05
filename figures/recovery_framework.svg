@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#53636a"/></marker>
+    <style>
+      .box{stroke-width:2;rx:0;ry:0}
+      .label{font-family:Arial,sans-serif;font-size:18px;font-weight:600;fill:#1d1d1d;text-anchor:middle}
+      .small{font-family:Arial,sans-serif;font-size:15px;fill:#4a4a4a;text-anchor:middle}
+      .arrow{stroke:#53636a;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1000" height="480" fill="#ffffff"/>
+  <rect class="box" x="40" y="70" width="260" height="110" fill="#f4f1ea" stroke="#6b6258"/>
+  <text class="label" x="170" y="116">Service-capacity loss</text><text class="small" x="170" y="148">Cancelled service or closure</text>
+  <rect class="box" x="370" y="70" width="260" height="110" fill="#e8f1f3" stroke="#35636d"/>
+  <text class="label" x="500" y="108">Residual time-expanded</text><text class="label" x="500" y="132">network</text><text class="small" x="500" y="162">Locations, time states, modes</text>
+  <rect class="box" x="700" y="70" width="260" height="110" fill="#e6efe7" stroke="#4f7354"/>
+  <text class="label" x="830" y="116">Stage 1: prepare</text><text class="small" x="830" y="146">Protect capacity and</text><text class="small" x="830" y="166">activate resources</text>
+  <rect class="box" x="700" y="320" width="260" height="110" fill="#f7eadc" stroke="#986c3f"/>
+  <text class="label" x="830" y="366">Joint state observed</text><text class="small" x="830" y="396">Demand and capacity</text><text class="small" x="830" y="416">realization</text>
+  <rect class="box" x="370" y="320" width="260" height="110" fill="#e6efe7" stroke="#4f7354"/>
+  <text class="label" x="500" y="366">Stage 2: recourse</text><text class="small" x="500" y="396">Allocate time-feasible</text><text class="small" x="500" y="416">path flows</text>
+  <rect class="box" x="40" y="320" width="260" height="110" fill="#e8f1f3" stroke="#35636d"/>
+  <text class="label" x="170" y="366">Decision outputs</text><text class="small" x="170" y="396">Service, cost, threshold,</text><text class="small" x="170" y="416">value</text>
+  <path class="arrow" d="M300 125 L370 125"/><path class="arrow" d="M630 125 L700 125"/>
+  <path class="arrow" d="M830 180 L830 320"/><path class="arrow" d="M700 375 L630 375"/><path class="arrow" d="M370 375 L300 375"/>
+</svg>

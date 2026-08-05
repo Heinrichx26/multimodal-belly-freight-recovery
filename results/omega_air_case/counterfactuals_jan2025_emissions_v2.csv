@@ -1,0 +1,10 @@
+access_setting,capacity_budget,capacity_factor,decomposition_checked,decomposition_iterations,decomposition_objective,decomposition_seconds,decomposition_success,demand_budget,extensive_objective,extensive_seconds,extensive_success,feasibility_cuts,instance,meets_service_target,minimum_recovery_rate,objective_difference,optimality_cuts,path_count,resource_count,scenario_count,service_target,solver,solver_version,usable
+,0.0,1.0,False,,,,,0.0,2.362975924080185,0.002748500002780929,True,,air_2025_01_20250109_AUS_DFW,True,0.8,,,12,3,1,0.8,,,True
+,1.0,1.0,True,3,2.451587521233192,0.1379374000025564,True,1.0,2.4515875212331917,0.03149209999901359,True,20,air_2025_01_20250109_AUS_DFW,True,0.7999999999999998,4.440892098500626e-16,20,12,3,20,0.8,HiGHS via scipy.optimize.milp,SciPy 1.17.1,True
+,2.0,1.0,False,,,,,2.0,2.540199118386199,0.04038859999855049,True,,air_2025_01_20250109_AUS_DFW,True,0.7999999999999998,,,12,3,77,0.8,,,True
+,1.0,1.0,False,,,,,1.0,1.8386906409248938,0.014757500000996515,True,,air_2025_01_20250109_AUS_DFW,True,0.6,,,12,3,20,0.6,,,True
+,1.0,1.0,False,,,,,1.0,2.4515875212331917,0.013450800001010066,True,,air_2025_01_20250109_AUS_DFW,True,0.7999999999999998,,,12,3,20,0.8,,,True
+,1.0,1.0,False,,,,,1.0,2.758035961387341,0.014104699999734294,True,,air_2025_01_20250109_AUS_DFW,True,0.9,,,12,3,20,0.9,,,True
+all_access,1.0,1.0,False,,,,,1.0,2.4515875212331917,0.013158999998267973,True,,air_2025_01_20250109_AUS_DFW,True,0.7999999999999998,,,12,3,20,0.8,,,True
+without_ground_connection,1.0,1.0,False,,,,,1.0,2.451587521233192,0.010849199999938719,True,,air_2025_01_20250109_AUS_DFW_without_ground_connection,True,0.8,,,8,2,20,0.8,,,True
+without_belly_flights,1.0,1.0,False,,,,,1.0,2.9154005651322947,0.007515900000726106,True,,air_2025_01_20250109_AUS_DFW_without_belly_flight,True,0.8,,,4,1,20,0.8,,,True

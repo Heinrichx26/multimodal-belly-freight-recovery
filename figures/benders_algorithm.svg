@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#53636a"/></marker><style>.box{stroke-width:2}.label{font-family:Arial,sans-serif;font-size:16px;fill:#1d1d1d;text-anchor:middle}.small{font-family:Arial,sans-serif;font-size:13px;fill:#4a4a4a;text-anchor:middle}.arrow{stroke:#53636a;stroke-width:2.5;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1200" height="820" fill="#fff"/>
+  <rect class="box" x="490" y="25" width="220" height="70" fill="#e8f1f3" stroke="#35636d"/><text class="label" x="600" y="55">Start</text><text class="small" x="600" y="78">Build paths and master</text>
+  <rect class="box" x="490" y="145" width="220" height="70" fill="#e6efe7" stroke="#4f7354"/><text class="label" x="600" y="175">Solve master</text><text class="small" x="600" y="198">Units, reservations, theta</text>
+  <rect class="box" x="490" y="265" width="220" height="70" fill="#f7eadc" stroke="#986c3f"/><text class="label" x="600" y="295">Separate scenario LPs</text><text class="small" x="600" y="318">Service and recourse cost</text>
+  <polygon points="600,385 740,440 600,495 460,440" fill="#f4f1ea" stroke="#6b6258" stroke-width="2"/><text class="label" x="600" y="435">All feasible and tight?</text>
+  <rect class="box" x="100" y="555" width="230" height="70" fill="#f7eadc" stroke="#986c3f"/><text class="label" x="215" y="585">Maximum-recovery dual</text><text class="small" x="215" y="608">Add feasibility cut</text>
+  <rect class="box" x="870" y="555" width="230" height="70" fill="#f7eadc" stroke="#986c3f"/><text class="label" x="985" y="585">Recourse dual</text><text class="small" x="985" y="608">Add optimality cut</text>
+  <rect class="box" x="490" y="710" width="220" height="80" fill="#e8f1f3" stroke="#35636d"/><text class="label" x="600" y="742">Return exact solution</text><text class="small" x="600" y="765">Bounds certify optimum</text>
+  <path class="arrow" d="M600 95 L600 145"/><path class="arrow" d="M600 215 L600 265"/><path class="arrow" d="M600 335 L600 385"/><path class="arrow" d="M460 440 L215 555"/><path class="arrow" d="M740 440 L985 555"/><path class="arrow" d="M600 495 L600 710"/>
+  <path class="arrow" d="M215 555 L490 180"/><path class="arrow" d="M985 555 L710 180"/>
+  <text class="small" x="350" y="485">infeasible</text><text class="small" x="850" y="485">feasible but loose</text><text class="small" x="620" y="600">yes</text>
+</svg>

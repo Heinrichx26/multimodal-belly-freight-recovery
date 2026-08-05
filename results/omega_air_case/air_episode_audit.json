@@ -1,0 +1,43 @@
+{
+  "usable": true,
+  "episodes": [
+    {
+      "file": "results/omega_air_case/counterfactuals_jan2025_emissions_v2.json",
+      "episode": "2025-01-09",
+      "origin": "AUS",
+      "destination": "DFW",
+      "checks": {
+        "payload_usable": true,
+        "all_primary_rows_usable": true,
+        "all_primary_rows_meet_target": true,
+        "budget_cost_nondecreasing": true,
+        "target_cost_nondecreasing": true,
+        "benders_matches_extensive": true,
+        "all_access_rows_usable": true,
+        "removing_belly_flights_is_no_cheaper": true,
+        "threshold_has_feasible_upper": true,
+        "threshold_has_infeasible_lower": true
+      },
+      "usable": true
+    },
+    {
+      "file": "results/omega_air_case/counterfactuals_feb2025_emissions.json",
+      "episode": "2025-02-02",
+      "origin": "LAS",
+      "destination": "RNO",
+      "checks": {
+        "payload_usable": true,
+        "all_primary_rows_usable": true,
+        "all_primary_rows_meet_target": true,
+        "budget_cost_nondecreasing": true,
+        "target_cost_nondecreasing": true,
+        "benders_matches_extensive": true,
+        "all_access_rows_usable": true,
+        "removing_belly_flights_is_no_cheaper": true,
+        "threshold_has_feasible_upper": true,
+        "threshold_has_infeasible_lower": true
+      },
+      "usable": true
+    }
+  ]
+}

@@ -1,76 +1,71 @@
-# Multimodal belly-freight recovery frontier
+# Robust time-feasible multimodal network recovery
 
-This repository provides the replication code for the study *Emissions Cost of Restoring Displaced Belly Freight after Passenger-Flight Cancellations: A Time-Feasible Multimodal Recovery Frontier*.
+This repository contains the replication materials for *Robust Time-Feasible Multimodal Network Recovery under Joint Demand and Capacity Uncertainty: Exact Decomposition and an Air-Cargo Application*.
 
-The code constructs a time-feasible air--ground recovery network for belly freight displaced by passenger-flight cancellations. It estimates expected freight and mail exposure from public traffic records, builds recovery paths across later passenger services, cross-carrier timetable access, alternate airports, and road movements, and solves mixed-integer recovery frontiers under fixed service targets and delivery deadlines.
+The study addresses a two-stage network recovery problem. A coordinator protects shared capacity and activates recovery resources before a joint demand-capacity state is observed. State-adaptive recourse then allocates time-sensitive demand over deadline-feasible multimodal paths. The implementation contains the extensive formulation, an integer-master multi-cut Benders algorithm, exact path-reduction rules, robust service-envelope analysis, synthetic verification, and a data-backed air-cargo application.
 
-## Repository contents
+## Repository structure
 
-- `src/trd_multimodal_recovery.py`: public-data preparation, exposure construction, residual capacity, and emission factors.
-- `src/trd_time_expanded_recovery.py`: time-expanded path construction and mixed-integer recovery optimization.
-- `src/trd_primary_full_year.py` and `src/trd_summarize_full_year.py`: monthly experiments and annual aggregation.
-- `src/trd_input_validation.py` and `src/trd_cross_year_validation.py`: validation of exposure ordering and magnitude.
-- `src/trd_greedy_policy.py` and `src/trd_operational_policy_benchmark.py`: same-boundary sequential allocation and operating-rule comparisons.
-- `src/trd_capacity_sensitivity.py`, `src/trd_joint_stress_audit.py`, and `src/trd_execution_conditioned_audit.py`: capacity, demand, and observed-timing stress tests.
-- `src/trd_main_method_experiments.py` and `src/trd_main_method_summary.py`: common-design method-family comparison.
-- `src/trd_external_validation_summary.py`, `src/trd_emission_factor_sensitivity.py`, `src/trd_aircraft_type_capacity_audit.py`, and `src/trd_observed_network_audit.py`: external validation and robustness checks.
-- `src/plot_*.py`: figure-generation scripts that read saved aggregate outputs.
-- `data/`, `results/`, and `figures/`: empty working directories created for local replication outputs.
-
-## Public data sources
-
-Raw public records are excluded from this repository. Download the source files from the agencies listed below and place them under `data/` using the structure described by the scripts.
-
-- Bureau of Transportation Statistics Reporting Carrier On-Time Performance: <https://transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ>
-- Bureau of Transportation Statistics T-100 Domestic Segment: <https://transtats.bts.gov/Fields.asp?gnoyr_VQ=GEE>
-- OurAirports airport locations: <https://ourairports.com/data/airports.csv>
-- United States Environmental Protection Agency Greenhouse Gas Emission Factors Hub: <https://www.epa.gov/climateleadership/ghg-emission-factors-hub>
-- Federal Aviation Administration Advisory Circular 120-27F: <https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-27F.pdf>
-- Federal Aviation Administration all-cargo landed-weight airport statistics: <https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger>
-- Bureau of Transportation Statistics Form 41 Schedule P-1.2: <https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMI&QO_fu146_anzr=b0-gvzr>
-- San Francisco International Airport cargo records: <https://data.sfgov.org/Transportation/Air-Traffic-Cargo-Statistics/u397-j8nr>
-- Detroit Metropolitan Wayne County Airport cargo reports: <https://www.metroairport.com/business/about-wcaa/facts-figures/aviation-statistics>
-- OpenAP aircraft-performance and emission-factor model: <https://github.com/TUDelft-CNS-ATM/openap>
-
-The repository contains no confidential booking, loading, customer, or shipment-level records.
+- `src/omega_recovery/`: model, scenario, exact decomposition, structural-audit, aviation, and plotting modules.
+- `data/open_data_manifest.csv`: source manifest for the public empirical records.
+- `data/emissions/`: public emission-factor tables used by the application.
+- `results/omega_smoke/`: compact exactness and structural smoke checks.
+- `results/omega_synthetic/`: synthetic exactness, path-reduction, and service-envelope results.
+- `results/omega_air_case/`: saved annual episode summaries, audits, and counterfactual results.
+- `figures/`: publication figures regenerated from saved result files.
 
 ## Environment
 
-Python 3.10 or later is recommended.
+Python 3.10 or later is recommended. The optimization code uses the open-source HiGHS solver exposed by SciPy.
 
 ```powershell
 python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
 ```
 
-The main workflow uses NumPy, pandas, SciPy mixed-integer optimization, OpenPyXL, Pillow, Matplotlib, Requests, and BeautifulSoup.
+## Smoke gates
 
-## Reproduction workflow
-
-Run commands from the repository root after downloading the public inputs:
+Run the compact exactness test before larger experiments:
 
 ```powershell
-python .\src\download_public_data.py
-python .\src\trd_time_expanded_recovery.py --months 1 --label smoke
-python .\src\trd_primary_full_year.py --months all
-python .\src\trd_summarize_full_year.py
-python .\src\trd_input_validation.py
-python .\src\trd_cross_year_validation.py --reference-year 2024 --current-year 2025 --months all
-python .\src\trd_greedy_policy.py --months all --deadline-hours 24 --recovery-target 0.80
-python .\src\trd_operational_policy_benchmark.py
-python .\src\trd_capacity_sensitivity.py
-python .\src\trd_joint_stress_audit.py
-python .\src\trd_execution_conditioned_audit.py --months all --label full_year --time-limit-seconds 300
-python .\src\trd_summarize_execution_conditioned_audit.py --input results\trd_execution_conditioned_audit\full_year_monthly.csv --label full_year
-python .\src\trd_main_method_experiments.py
-python .\src\trd_main_method_summary.py
-python .\src\plot_recovery_frontier_figures.py
-python .\src\plot_monthly_recovery_evidence.py
-python .\src\plot_input_validation.py
-python .\src\plot_spatial_and_robustness_evidence.py
+python -m omega_recovery.smoke --label replication_smoke
+python -m omega_recovery.air_smoke --label aviation_smoke --year 2025 --month 1
+python -m omega_recovery.service_envelope_smoke
+python -m omega_recovery.convex_dominance_smoke
 ```
 
-The smoke run checks data paths and model construction on one monthly network before the full-year experiment. Full-year outputs are written to `results/`; plotting scripts read saved aggregate outputs and write figures to `figures/`.
+Each retained result records solver identity and status. The exactness checks compare enumeration, the extensive form, and decomposition where applicable.
 
-## Interpretation boundary
+## Synthetic and aviation experiments
 
-The exposure quantity is an expected freight-and-mail amount attached to a cancelled passenger service using carrier--route--month traffic. The recovery frontier is a network-level estimate under the stated timetable, residual-capacity, handling-time, road-connectivity, and emission-factor assumptions. Shipment-level manifests, commodity compatibility, accepted bookings, and customer-specific service penalties require operational records outside the public data.
+```powershell
+python -m omega_recovery.synthetic_benchmark --label synthetic_replication --instances 6
+python -m omega_recovery.run_path_dominance_ablation --label path_reduction_replication
+python -m omega_recovery.run_service_envelope_audit --label service_envelope_replication
+python -m omega_recovery.run_full_year --year 2025 --label full_year_replication
+python -m omega_recovery.audit_full_year --year 2025
+python -m omega_recovery.counterfactuals --mode full --label counterfactual_replication --year 2025 --month 1
+```
+
+The aviation commands require the source files listed in `data/open_data_manifest.csv`. Place each downloaded file in the manifest path under `data/`.
+
+## Figure generation
+
+The plotting modules read saved comma-separated value and JavaScript Object Notation result files. They run independently of the optimization experiments.
+
+```powershell
+python -m omega_recovery.plot_service_envelope
+python -m omega_recovery.plot_full_year
+python -m omega_recovery.plot_episode_comparison
+python -m omega_recovery.plot_counterfactuals
+```
+
+## Public data sources
+
+The empirical inputs are available from the United States Bureau of Transportation Statistics Reporting Carrier On-Time Performance and T-100 Domestic Segment databases, OurAirports, the United States Environmental Protection Agency Greenhouse Gas Emission Factors Hub, Open Aircraft Performance, Federal Aviation Administration airport statistics, Bureau of Transportation Statistics Form 41 Schedule P-1.2, San Francisco International Airport, and Detroit Metropolitan Wayne County Airport. Source addresses and local target names appear in `data/open_data_manifest.csv`.
+
+Raw agency records remain at their source repositories. This repository provides source manifests, model code, saved aggregate results, and figure-generation scripts.
+
+## License
+
+The code is released under the MIT License. Each external dataset remains subject to its source agency's terms.

@@ -1,0 +1,36 @@
+{
+  "label": "path_dominance_smoke2",
+  "instance_count": 1,
+  "usable": true,
+  "checks": {
+    "all_objectives_agree": true,
+    "all_service_targets_met": true,
+    "dominance_reduces_or_preserves_path_count": true
+  },
+  "rows": [
+    {
+      "family": "hub-and-spoke",
+      "demand_count": 4,
+      "seed": 20260803,
+      "raw_paths": 320,
+      "retained_paths": 24,
+      "path_reduction_percent": 92.5,
+      "raw_scenarios": 16,
+      "retained_scenarios": 16,
+      "raw_extensive_objective": 13.808000000000003,
+      "retained_extensive_objective": 13.808000000000003,
+      "objective_difference": 0.0,
+      "raw_extensive_seconds": 0.10459490000357619,
+      "retained_extensive_seconds": 0.042298599997593556,
+      "raw_benders_seconds": 3.955962500003807,
+      "retained_benders_seconds": 2.723183100002643,
+      "raw_benders_iterations": 32,
+      "retained_benders_iterations": 38,
+      "raw_minimum_recovery_rate": 0.7999999999999999,
+      "retained_minimum_recovery_rate": 0.7999999999999999,
+      "usable": true,
+      "solver": "HiGHS via scipy.optimize.milp",
+      "solver_version": "SciPy 1.17.1"
+    }
+  ]
+}

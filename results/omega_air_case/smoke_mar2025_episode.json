@@ -1,0 +1,394 @@
+{
+  "metadata": {
+    "year": 2025,
+    "month": 3,
+    "flight_date": "2025-03-04",
+    "origin": "DFW",
+    "destination": "LAS",
+    "disrupted_carrier": "AA",
+    "cancelled_flights": 6,
+    "demand_short_tons": 0.08260266666666666,
+    "candidate_flights": 2,
+    "cost_basis": "kg CO2e per recovered short ton",
+    "air_cost_source": "OpenAP marginal kg CO2e per tonne-km; nearest distance bin and median aircraft model factor",
+    "ground_cost_source": "EPA GHG Emission Factors Hub 2025 medium- and heavy-duty truck short ton-mile factor"
+  },
+  "demands": [
+    {
+      "demand_id": "cancel:0",
+      "origin": "DFW",
+      "destination": "LAS",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.020650666666666664,
+      "demand_deviation": 0.0030975999999999994,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:1",
+      "origin": "DFW",
+      "destination": "LAS",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.020650666666666664,
+      "demand_deviation": 0.0030975999999999994,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:2",
+      "origin": "DFW",
+      "destination": "LAS",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.020650666666666664,
+      "demand_deviation": 0.0030975999999999994,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:3",
+      "origin": "DFW",
+      "destination": "LAS",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.020650666666666664,
+      "demand_deviation": 0.0030975999999999994,
+      "priority": 1.0
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "flight:0",
+      "nominal_capacity": 4.660461333333334,
+      "max_units": 1,
+      "fixed_cost_per_unit": 0.0,
+      "reservation_cost_per_unit": 0.0,
+      "protectable": true,
+      "capacity_deviation": 0.6990692000000001,
+      "resource_type": "belly_flight"
+    },
+    {
+      "resource_id": "flight:1",
+      "nominal_capacity": 4.660461333333334,
+      "max_units": 1,
+      "fixed_cost_per_unit": 0.0,
+      "reservation_cost_per_unit": 0.0,
+      "protectable": true,
+      "capacity_deviation": 0.6990692000000001,
+      "resource_type": "belly_flight"
+    }
+  ],
+  "paths": [
+    {
+      "path_id": "cancel:0:p0",
+      "demand_id": "cancel:0",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "wait:DFW:3",
+        "wait:DFW:4",
+        "wait:DFW:5",
+        "wait:DFW:6",
+        "wait:DFW:7",
+        "wait:DFW:8",
+        "wait:DFW:9",
+        "wait:DFW:10",
+        "wait:DFW:11",
+        "wait:DFW:12",
+        "wait:DFW:13",
+        "wait:DFW:14",
+        "wait:DFW:15",
+        "wait:DFW:16",
+        "wait:DFW:17",
+        "wait:DFW:18",
+        "wait:DFW:19",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 24,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:0:p1",
+      "demand_id": "cancel:0",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 6,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:1:p0",
+      "demand_id": "cancel:1",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "wait:DFW:3",
+        "wait:DFW:4",
+        "wait:DFW:5",
+        "wait:DFW:6",
+        "wait:DFW:7",
+        "wait:DFW:8",
+        "wait:DFW:9",
+        "wait:DFW:10",
+        "wait:DFW:11",
+        "wait:DFW:12",
+        "wait:DFW:13",
+        "wait:DFW:14",
+        "wait:DFW:15",
+        "wait:DFW:16",
+        "wait:DFW:17",
+        "wait:DFW:18",
+        "wait:DFW:19",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 24,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:1:p1",
+      "demand_id": "cancel:1",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 6,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:2:p0",
+      "demand_id": "cancel:2",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "wait:DFW:3",
+        "wait:DFW:4",
+        "wait:DFW:5",
+        "wait:DFW:6",
+        "wait:DFW:7",
+        "wait:DFW:8",
+        "wait:DFW:9",
+        "wait:DFW:10",
+        "wait:DFW:11",
+        "wait:DFW:12",
+        "wait:DFW:13",
+        "wait:DFW:14",
+        "wait:DFW:15",
+        "wait:DFW:16",
+        "wait:DFW:17",
+        "wait:DFW:18",
+        "wait:DFW:19",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 24,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:2:p1",
+      "demand_id": "cancel:2",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 6,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:3:p0",
+      "demand_id": "cancel:3",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "wait:DFW:3",
+        "wait:DFW:4",
+        "wait:DFW:5",
+        "wait:DFW:6",
+        "wait:DFW:7",
+        "wait:DFW:8",
+        "wait:DFW:9",
+        "wait:DFW:10",
+        "wait:DFW:11",
+        "wait:DFW:12",
+        "wait:DFW:13",
+        "wait:DFW:14",
+        "wait:DFW:15",
+        "wait:DFW:16",
+        "wait:DFW:17",
+        "wait:DFW:18",
+        "wait:DFW:19",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 24,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:3:p1",
+      "demand_id": "cancel:3",
+      "arc_ids": [
+        "wait:DFW:0",
+        "wait:DFW:1",
+        "wait:DFW:2",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 6,
+      "transport_cost": 159.06894226312585,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "wait",
+        "air"
+      ]
+    }
+  ]
+}

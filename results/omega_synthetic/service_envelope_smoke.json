@@ -1,0 +1,33 @@
+{
+  "family": "hub-and-spoke",
+  "demand_count": 4,
+  "resource_id": "air:A:B",
+  "scenario_count": 16,
+  "profile_audit": {
+    "profile": [
+      0.0,
+      0.2631578947368421,
+      0.2631578947368421,
+      0.2631578947368421
+    ],
+    "first_differences": [
+      0.2631578947368421,
+      0.0,
+      0.0
+    ],
+    "monotone": true,
+    "discrete_concave": true,
+    "usable": true
+  },
+  "dual_cut_count_bound": 19290244704348800,
+  "support_certificate": {
+    "scenario_id": "s0000",
+    "envelope_value": 0.0,
+    "normalized_directional_slope": 0.3055555555555556,
+    "three_unit_upper_bound": 0.9166666666666667,
+    "profile_endpoint_within_bound": true
+  },
+  "support_bound_holds": true,
+  "usable": true,
+  "solver": "HiGHS via scipy.optimize.linprog"
+}

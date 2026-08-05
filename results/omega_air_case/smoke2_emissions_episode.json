@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "year": 2025,
+    "month": 1,
+    "flight_date": "2025-01-09",
+    "origin": "AUS",
+    "destination": "DFW",
+    "disrupted_carrier": "AA",
+    "cancelled_flights": 12,
+    "demand_short_tons": 0.08356786703601107,
+    "candidate_flights": 2,
+    "cost_basis": "kg CO2e per recovered short ton",
+    "air_cost_source": "OpenAP marginal kg CO2e per tonne-km; nearest distance bin and median aircraft model factor",
+    "ground_cost_source": "EPA GHG Emission Factors Hub 2025 medium- and heavy-duty truck short ton-mile factor"
+  },
+  "demands": [
+    {
+      "demand_id": "cancel:0",
+      "origin": "AUS",
+      "destination": "DFW",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.02089196675900277,
+      "demand_deviation": 0.003133795013850415,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:1",
+      "origin": "AUS",
+      "destination": "DFW",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.02089196675900277,
+      "demand_deviation": 0.003133795013850415,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:2",
+      "origin": "AUS",
+      "destination": "DFW",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.02089196675900277,
+      "demand_deviation": 0.003133795013850415,
+      "priority": 1.0
+    },
+    {
+      "demand_id": "cancel:3",
+      "origin": "AUS",
+      "destination": "DFW",
+      "release_time": 0,
+      "deadline": 24,
+      "nominal_quantity": 0.02089196675900277,
+      "demand_deviation": 0.003133795013850415,
+      "priority": 1.0
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "flight:0",
+      "nominal_capacity": 3.143044321329641,
+      "max_units": 1,
+      "fixed_cost_per_unit": 0.0,
+      "reservation_cost_per_unit": 0.0,
+      "protectable": true,
+      "capacity_deviation": 0.4714566481994461,
+      "resource_type": "belly_flight"
+    },
+    {
+      "resource_id": "flight:1",
+      "nominal_capacity": 3.143044321329641,
+      "max_units": 1,
+      "fixed_cost_per_unit": 0.0,
+      "reservation_cost_per_unit": 0.0,
+      "protectable": true,
+      "capacity_deviation": 0.4714566481994461,
+      "resource_type": "belly_flight"
+    },
+    {
+      "resource_id": "road:episode",
+      "nominal_capacity": 0.5,
+      "max_units": 1,
+      "fixed_cost_per_unit": 0.0,
+      "reservation_cost_per_unit": 0.0,
+      "protectable": true,
+      "capacity_deviation": 0.05,
+      "resource_type": "ground_connection"
+    }
+  ],
+  "paths": [
+    {
+      "path_id": "cancel:0:p0",
+      "demand_id": "cancel:0",
+      "arc_ids": [
+        "wait:AUS:0",
+        "wait:AUS:1",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 4,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:0:p1",
+      "demand_id": "cancel:0",
+      "arc_ids": [
+        "wait:AUS:0",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 3,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:0:p2",
+      "demand_id": "cancel:0",
+      "arc_ids": [
+        "road:episode"
+      ],
+      "departure_time": 0,
+      "arrival_time": 7,
+      "transport_cost": 42.032074359999996,
+      "resource_usage": {
+        "road:episode": 1.0
+      },
+      "modes": [
+        "road"
+      ]
+    },
+    {
+      "path_id": "cancel:1:p0",
+      "demand_id": "cancel:1",
+      "arc_ids": [
+        "wait:AUS:0",
+        "wait:AUS:1",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 4,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:1:p1",
+      "demand_id": "cancel:1",
+      "arc_ids": [
+        "wait:AUS:0",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 3,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:1:p2",
+      "demand_id": "cancel:1",
+      "arc_ids": [
+        "road:episode"
+      ],
+      "departure_time": 0,
+      "arrival_time": 7,
+      "transport_cost": 42.032074359999996,
+      "resource_usage": {
+        "road:episode": 1.0
+      },
+      "modes": [
+        "road"
+      ]
+    },
+    {
+      "path_id": "cancel:2:p0",
+      "demand_id": "cancel:2",
+      "arc_ids": [
+        "wait:AUS:0",
+        "wait:AUS:1",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 4,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:2:p1",
+      "demand_id": "cancel:2",
+      "arc_ids": [
+        "wait:AUS:0",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 3,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:2:p2",
+      "demand_id": "cancel:2",
+      "arc_ids": [
+        "road:episode"
+      ],
+      "departure_time": 0,
+      "arrival_time": 7,
+      "transport_cost": 42.032074359999996,
+      "resource_usage": {
+        "road:episode": 1.0
+      },
+      "modes": [
+        "road"
+      ]
+    },
+    {
+      "path_id": "cancel:3:p0",
+      "demand_id": "cancel:3",
+      "arc_ids": [
+        "wait:AUS:0",
+        "wait:AUS:1",
+        "air:1"
+      ],
+      "departure_time": 0,
+      "arrival_time": 4,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:1": 1.0
+      },
+      "modes": [
+        "wait",
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:3:p1",
+      "demand_id": "cancel:3",
+      "arc_ids": [
+        "wait:AUS:0",
+        "air:0"
+      ],
+      "departure_time": 0,
+      "arrival_time": 3,
+      "transport_cost": 35.34516327702146,
+      "resource_usage": {
+        "flight:0": 1.0
+      },
+      "modes": [
+        "wait",
+        "air"
+      ]
+    },
+    {
+      "path_id": "cancel:3:p2",
+      "demand_id": "cancel:3",
+      "arc_ids": [
+        "road:episode"
+      ],
+      "departure_time": 0,
+      "arrival_time": 7,
+      "transport_cost": 42.032074359999996,
+      "resource_usage": {
+        "road:episode": 1.0
+      },
+      "modes": [
+        "road"
+      ]
+    }
+  ]
+}

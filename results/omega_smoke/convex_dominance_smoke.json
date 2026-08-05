@@ -1,0 +1,37 @@
+{
+  "usable": true,
+  "raw_path_count": 3,
+  "filtered_path_count": 2,
+  "certificates": [
+    {
+      "dominated_path_id": "d0:mix",
+      "weights": [
+        [
+          "d0:a",
+          0.5
+        ],
+        [
+          "d0:b",
+          0.5
+        ]
+      ],
+      "aggregate_cost": 4.0,
+      "aggregate_resource_use": [
+        [
+          "resource_a",
+          0.5
+        ],
+        [
+          "resource_b",
+          0.5
+        ]
+      ]
+    }
+  ],
+  "full_objective": 32.0,
+  "filtered_objective": 32.0,
+  "full_cut_bound": 140,
+  "filtered_cut_bound": 49,
+  "solver": "HiGHS via scipy.optimize.milp",
+  "solver_version": "SciPy 1.17.1"
+}
