@@ -1,26 +1,26 @@
 <mxfile host="app.diagrams.net" modified="2026-08-04T00:00:00.000Z" agent="Codex" version="24.7.17">
   <diagram id="recovery-framework" name="Recovery framework">
-    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="560" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="loss" value="Service-capacity loss\nCancelled service or closure" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f1ea;strokeColor=#6b6258;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="40" y="70" width="260" height="110" as="geometry"/>
+        <mxCell id="loss" value="&lt;b&gt;Service-capacity loss&lt;/b&gt;&lt;br&gt;Cancelled service or closure" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f1ea;strokeColor=#6b6258;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="260" height="110" as="geometry"/>
         </mxCell>
-        <mxCell id="network" value="Residual time-expanded\nnetwork\nLocations, time states, modes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="370" y="70" width="260" height="110" as="geometry"/>
+        <mxCell id="network" value="&lt;b&gt;Residual time-expanded&lt;br&gt;network&lt;/b&gt;&lt;br&gt;Locations, time states, modes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="370" y="20" width="260" height="110" as="geometry"/>
         </mxCell>
-        <mxCell id="prepare" value="Stage 1: prepare\nProtect capacity and\nactivate resources" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6efe7;strokeColor=#4f7354;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="700" y="70" width="260" height="110" as="geometry"/>
+        <mxCell id="prepare" value="&lt;b&gt;Stage 1: prepare&lt;/b&gt;&lt;br&gt;Protect capacity and&lt;br&gt;activate resources" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6efe7;strokeColor=#4f7354;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="260" height="110" as="geometry"/>
         </mxCell>
-        <mxCell id="state" value="Joint state observed\nDemand and capacity\nrealization" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7eadc;strokeColor=#986c3f;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="700" y="320" width="260" height="110" as="geometry"/>
+        <mxCell id="state" value="&lt;b&gt;Joint state observed&lt;/b&gt;&lt;br&gt;Demand and capacity&lt;br&gt;realization" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7eadc;strokeColor=#986c3f;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="700" y="200" width="260" height="110" as="geometry"/>
         </mxCell>
-        <mxCell id="recourse" value="Stage 2: recourse\nAllocate time-feasible\npath flows" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6efe7;strokeColor=#4f7354;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="370" y="320" width="260" height="110" as="geometry"/>
+        <mxCell id="recourse" value="&lt;b&gt;Stage 2: recourse&lt;/b&gt;&lt;br&gt;Allocate time-feasible&lt;br&gt;path flows" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6efe7;strokeColor=#4f7354;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="370" y="200" width="260" height="110" as="geometry"/>
         </mxCell>
-        <mxCell id="output" value="Decision outputs\nService, cost, threshold,\nvalue" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
-          <mxGeometry x="40" y="320" width="260" height="110" as="geometry"/>
+        <mxCell id="output" value="&lt;b&gt;Decision outputs&lt;/b&gt;&lt;br&gt;Service, cost, threshold,&lt;br&gt;value" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f3;strokeColor=#35636d;fontColor=#1d1d1d;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="260" height="110" as="geometry"/>
         </mxCell>
         <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="loss" target="network"><mxGeometry relative="1" as="geometry"/></mxCell>
         <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#53636a;endArrow=block;" edge="1" parent="1" source="network" target="prepare"><mxGeometry relative="1" as="geometry"/></mxCell>
