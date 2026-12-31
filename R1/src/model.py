@@ -138,7 +138,7 @@ def identity(size):
 
 
 def extensive(net, rho=.8, *, fixed=None, weights=None, static=False, floor=0.,
-              limit=30, budget=INF, relax_shared=False, discrete=False):
+              limit=30, budget=INF, relax_shared=False, discrete=False, budget_prices=None):
     """Risk-neutral weights or worst case. Static uses a common recourse vector."""
     start, cpu = perf_counter(), process_time()
     n, p = net.D.shape
@@ -171,7 +171,8 @@ def extensive(net, rho=.8, *, fixed=None, weights=None, static=False, floor=0.,
         block.append([None, None, None, -orders])
         rhs = np.r_[rhs, -floor*net.d.ravel()]
     if budget < INF:
-        block.append([net.f[None], net.h[None], None, None])
+        prices_f, prices_h = (net.f, net.h) if budget_prices is None else budget_prices
+        block.append([prices_f[None], prices_h[None], None, None])
         rhs = np.r_[rhs, budget]
     obj = np.r_[net.f,net.h,1.,np.zeros(k*p)]
     if weights is not None:

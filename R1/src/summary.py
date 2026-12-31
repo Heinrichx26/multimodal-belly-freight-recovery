@@ -102,6 +102,14 @@ def register(main,extra):
     is_tie=extra.method.isin(['early','late'])
     status('time and modules',extra.loc[~is_tie].status)
     status('ties',extra.loc[is_tie].status)
+    if (TABLES/'frontier.csv').exists():
+        charges=read('frontier')
+        status('separate objectives and budgets',charges.loc[charges.case!='price1'].status)
+        for field,baseline in [('access','minimum_charge'),('kg','price0')]:
+            grid=charges.pivot(index='id',columns='case',values=field)
+            for column in ['minimum_budget','price1','price5']:
+                gap=(grid[column]-grid[baseline]).dropna()
+                print(field,column,'matched groups',len(gap),'max absolute difference',gap.abs().max())
     status('aviation pilot',pd.Series([r['status'] for row in records('pilot') for r in row['runs'].values()]))
     print(table('status',counts).to_string(index=False))
 
