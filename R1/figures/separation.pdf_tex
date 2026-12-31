@@ -1,0 +1,80 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'separation.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{749.92501831bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.31683166)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{separation.pdf}}%
+    \put(0.12341234,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Certify path deletion\end{tabular}}}}%
+    \put(0.12341234,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Build the master\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{separation.pdf}}%
+    \put(0.46294628,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Optimize preparation\end{tabular}}}}%
+    \put(0.46294628,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update the lower bound\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{separation.pdf}}%
+    \put(0.82298228,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Check every state\end{tabular}}}}%
+    \put(0.82298228,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}at this preparation\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{separation.pdf}}%
+    \put(0.82298228,0.16091608){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Service deficit\end{tabular}}}}%
+    \put(0.82298228,0.13691368){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Add a feasibility cut\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{separation.pdf}}%
+    \put(0.82298228,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cost underestimate\end{tabular}}}}%
+    \put(0.82298228,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Add an optimality cut\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{separation.pdf}}%
+    \put(0.46294628,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update the incumbent\end{tabular}}}}%
+    \put(0.46294628,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Check the global gap\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{separation.pdf}}%
+    \put(0.12341234,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Gap closed\end{tabular}}}}%
+    \put(0.12341234,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Return the best plan\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{separation.pdf}}%
+    \put(0.25292529,0.14391438){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}All states feasible\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

@@ -1,0 +1,85 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'recovery.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{733.34999084bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.29331151)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{recovery.pdf}}%
+    \put(0.10012273,0.25761914){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled flight 1\end{tabular}}}}%
+    \put(0.10012273,0.23307424){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Earlier deadline\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{recovery.pdf}}%
+    \put(0.10012273,0.15739414){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled flight 2\end{tabular}}}}%
+    \put(0.10012273,0.13284924){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Later deadline\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{recovery.pdf}}%
+    \put(0.32409491,0.20648393){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Freight held\end{tabular}}}}%
+    \put(0.32409491,0.18193904){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}at origin\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{recovery.pdf}}%
+    \put(0.57925957,0.26068725){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Later passenger flight\end{tabular}}}}%
+    \put(0.57925957,0.23614235){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Shared belly capacity\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{recovery.pdf}}%
+    \put(0.57925957,0.15330332){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Truck transfer\end{tabular}}}}%
+    \put(0.57925957,0.12875843){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Loading and travel\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{recovery.pdf}}%
+    \put(0.87993456,0.20648393){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Arrival by each\end{tabular}}}}%
+    \put(0.87993456,0.18193904){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}original deadline\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{recovery.pdf}}%
+    \put(0.15330334,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Activate services\end{tabular}}}}%
+    \put(0.15330334,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}and reserve space\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{recovery.pdf}}%
+    \put(0.50102271,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Observe freight volumes\end{tabular}}}}%
+    \put(0.50102271,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}and usable capacity\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{recovery.pdf}}%
+    \put(0.84720803,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Assign flows to\end{tabular}}}}%
+    \put(0.84720803,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}timely movements\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{recovery.pdf}}%
+  \end{picture}%
+\endgroup%

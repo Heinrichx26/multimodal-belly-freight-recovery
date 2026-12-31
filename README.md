@@ -1,5 +1,13 @@
 # Robust time-feasible multimodal network recovery
 
+## Current replication materials
+
+Use [R1](R1/README.md) for the current model, data, documented policy adaptations, results and figures. The earlier 66.6–71.4% emissions reduction claim has been withdrawn. Its comparisons varied the timing of capacity decisions, objectives and aggregation. With bookings fixed before evaluation, robust preparation meets 35 targets in 64 common batches and nominal preparation meets 26. Pooled emission intensity is 266.24 and 254.16 kilograms of carbon dioxide equivalent per delivered short ton, respectively.
+
+## Historical version
+
+The following instructions and root-level research folders document the earlier formulation. The original snapshot is available at [1a04f9f](https://github.com/Heinrichx26/multimodal-belly-freight-recovery/tree/1a04f9f6212e8ab29d994f1e64f14881accd9f6a).
+
 This repository contains the replication materials for *Robust Time-Feasible Multimodal Network Recovery under Joint Demand and Capacity Uncertainty: Exact Decomposition and an Air-Cargo Application*.
 
 The study addresses a two-stage network recovery problem. A coordinator protects shared capacity and activates recovery resources before a joint demand-capacity state is observed. State-adaptive recourse then allocates time-sensitive demand over deadline-feasible multimodal paths. The implementation contains the extensive formulation, an integer-master multi-cut Benders algorithm, exact path-reduction rules, robust service-envelope analysis, synthetic verification, and a data-backed air-cargo application.

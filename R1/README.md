@@ -1,0 +1,70 @@
+# Robust time-feasible multimodal recovery • R1
+
+This directory is self-contained. Run commands from the directory containing this README. The public reference run used 64-bit Python 3.11.9, Windows, one thread per HiGHS solver and the versions in `requirements.txt`. A virtual environment is recommended.
+
+## Check the archive
+
+```sh
+python -m pip install -r requirements.txt
+python src/smoke.py
+python src/report.py
+python src/summary.py
+python src/plots.py rebuilt_figures
+```
+
+The smoke test enumerates opening choices, compares them to the integrated formulation and decomposition, exercises infeasibility and checks deletion certificates. It rewrites `results/smoke/math.json`. The reference three-demand optima are 6.35 at nominal inputs and 7.20 under the twelve states. The reporting scripts read stored decisions. Plotting uses the archived tables and reference records independently of the solver. Diagrams can be edited directly in diagrams.net. To reconstruct them with diagrams.net Desktop and Inkscape installed, run `python src/diagrams.py rebuilt_figures --drawio draw.io --inkscape inkscape` with the executable paths for your system. The paired PDF and PDF_TEX files supply the drawing and its text in LaTeX.
+
+## Data and selection
+
+The prepared inputs in `data/panel` and `data/pilot` are sufficient for all optimizations. `data/design.md` specifies timing, exclusions and the common evaluation rule. Batch names give the month and rank. Rank 00 identifies the twelve original carrier-specific groups in `data/anchors.csv`. Ranks 01–10 identify the additional airport-pair groups. Times are minutes from the start of 2025 at the origin. Traffic and service capacities are estimated at carrier, directional route and calendar month level. The historical operating record supplies schedules, delays and disruptions. Reservation decisions and stress tests are simulations. One short ton is 2,000 pounds.
+
+`data/open_data_manifest.csv` supplies source addresses, target names and checksums of the acquisition snapshots. Original monthly archives are available from the United States Bureau of Transportation Statistics. Retrieve the thirteen on-time files from January 2025 through January 2026, the twenty-four T-100 domestic segment files for 2024–25 and the OurAirports location table. Save each at its indicated path from this directory. The January 2026 file covers the December boundary. Source archives may be revised. The archive includes the filtered coordinates, aircraft and route aggregates, selected schedule records and the grouped San Francisco airport series. The source agencies retain their applicable data terms. OurAirports releases its data into the public domain. The repository MIT license covers the research code. The eleven-hour driving screen follows [49 CFR 395.3](https://www.law.cornell.edu/cfr/text/49/395.3).
+
+To rebuild from the monthly archives, run the following two commands before the aviation pilot. The pilot uses the complete monthly calibration panel.
+
+```sh
+python src/prepare.py data --smoke
+python src/prepare.py data
+```
+
+The two CSV files in `data/emissions` supply the truck and aircraft factors. The 2025 United States Environmental Protection Agency workbook gives the vehicle-mile, short-ton-mile and aircraft rows at 422, 425 and 428 and the global warming potentials at rows 8 and 9. To independently regenerate the 70 aircraft entries, install `openap==2.6.0` and `openpyxl==3.1.5`. Obtain the 2025 workbook at the indicated hub and run `python src/factors.py data/emissions/epa_ghg_emission_factors_hub_2025.xlsx --pilot`, then repeat without `--pilot`. OpenAP uses the E75L drag polar for E170 and the B752 drag polar for B763 through its synonym table. The script checks both truck factors and the aircraft grid, and writes new values in `results/factors`. `data/previous` contains the earlier monthly and run-level performance tables solely for the reconciliation in `src/audit.py`. Its 1,882 rows include overlapping files and 14 failure rows. Each archival row is counted as recorded.
+
+## Recompute the models
+
+For a fresh run use a separate copy and rename its supplied `results` directory to `reference` before starting. Keep the supplied derived inputs or regenerate them as above. Higher-level cases resume from a complete JSON file with the same identifier. Use a fresh results directory for a changed specification. Each run saves its work separately. Check the printed pilot statuses and any `results/errors` entries before extending a run. Start the same command again to retry missing cases after resolving an error. Parallel workers are capped by available memory and physical cores. One run per configuration uses a 30-second allowance including generation and screening. The two timing repeats share a generated instance. Timing, equivalent optimal bases and limit statuses may vary across machines.
+
+```sh
+python src/smoke.py
+python src/run.py pilot --workers 6
+python src/run.py medium --workers 6
+python src/run.py anchor --workers 8
+python src/run.py annual --workers 8
+python src/run.py scale --size 4 --workers 6
+python src/run.py scale --size 12 --workers 7
+python src/run.py scale --size 24 --workers 8
+python src/run.py scale --size 48 --workers 6
+python src/interruptions.py --pilot
+python src/interruptions.py
+python src/bridge.py --pilot
+python src/bridge.py
+python src/audit.py --pilot
+python src/audit.py
+python src/report.py
+python src/certify.py --pilot
+python src/certify.py
+python src/crosscheck.py --pilot
+python src/crosscheck.py
+python src/slack.py --pilot
+python src/slack.py
+python src/summary.py
+python src/plots.py rebuilt_figures
+```
+
+## Reading the records
+
+- `results/scale` uses three network families, four sizes, three seeded designs and two repeats. Seeds are 2165 plus 1,000 times the family index plus ten times the number of demands plus the design index, with indices starting at zero. EF denotes the extensive formulation and BD denotes Benders decomposition. The four suffixes denote all paths, pairwise deletion, both certificate checks and both checks with two initial inequalities. `results/tables/computing.csv` includes the six eight-demand pilot instances separately. The 504 main solves produced 500 optima and four limits without incumbents. `results/timer_before` and `results/smoke/timer.json` preserve superseded readings and the three-second timer check. The corrected run replaced all 126 solves at 48 demands. `timing_rerun.csv` matches their identifiers when the old records are present.
+- `results/anchor`, `results/outage` and `results/bridge` support the twelve reference batches, cancellation and capacity tests, and the separate 60 reconciliation solves. The long files `variants.csv`, `flows.csv`, `slack.csv` and `reconciliation.csv` are in `results/tables`. In `slack.csv`, integrated is a feasible extensive-form allocation, dispatch is the state minimum at the same booking, and excess is the difference in state costs. For two state and supply combinations in April, separate dispatch reduces cost from 0.840 to 0.800 at the same booking. A first validation stopped because it required every integrated state allocation to have minimum cost. The revised test checks the minimum in each state and the common worst-cost bound separately. Prices refer to the state minimum. A zero marginal saving at a tight bound can arise with equally priced alternatives.
+- `results/annual` includes 120 additional batches. Of these, 20 have missing rates, 26 have zero estimated cargo, 74 enter optimization and 64 support the common comparison. `src/policies.py` implements seven decision adaptations. In order, Zheng uses modular reservations, Lee uniform state weights, Zhang an estimated booking margin, Filom and Razavi empirical weights, Zhou supply contingencies, Ding occupancy adjustments and Zhu whole-service purchase. The shared schedule and fleet are fixed. Each policy commits capacity before evaluation. `results/tables/policies.csv` records initial policies. `additional.csv` records the two extra time objectives, alternative module sizes and early and late tied plans. `all_rules.csv` recomputes comparisons on the same 64 groups.
+- `state_certificates.csv` checks all 1,639 planning states against the cumulative deadline bounds. Empty threshold fields represent unbounded requirements. `status.csv` counts cases by stage. Eligibility counts refer to batches. Repeat solves, pilot solves, original timings and replacement timings have separate rows. Detailed JSON retains master histories, preparation quantities and return statuses. `results/audit` documents matched observations, airport totals, aircraft differences and earlier results.
+- On the common 64 batches, robust and nominal bookings meet 35 and 26 targets, delivering 15.548 and 8.414 short tons. Their pooled intensities are 266.24 and 254.16 kilograms of carbon dioxide equivalent per delivered short ton. `monthly_change.csv` preserves increases, decreases and unchanged deficits. Monthly intensity averages monthly ratios with positive delivery. Pooled intensity divides all physical emissions by all delivered tons, including vehicle commitments for zero-delivery groups.
+

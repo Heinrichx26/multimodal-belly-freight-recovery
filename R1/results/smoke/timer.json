@@ -1,0 +1,1 @@
+{"status": "timeout", "objective": null, "bound": 1.12, "z": null, "iterations": 1, "feas": 55, "opt": 0, "nodes": 1, "trace": [[1, 0.0, null, 32, 0, 159.36, 1.7079123998992145]], "calls": 225, "master": 0.009293400216847658, "sub": 2.978770200163126, "build": 0.027074000099673867, "wall": 3.015366999898106, "cpu": 2.96875}

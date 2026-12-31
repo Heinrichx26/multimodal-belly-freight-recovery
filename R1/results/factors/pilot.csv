@@ -1,0 +1,2 @@
+model,distance_miles,altitude_ft,profile_distance_km,base_mass_kg,base_fuel_kg,marginal_fuel_kg_per_tonne,marginal_kgco2e_per_tonne_km
+e170,100.0,18000.0,336.6849485434125,28044.0,1043.3259444957287,14.88323374280435,0.2946189612645813

@@ -1,0 +1,22 @@
+family,status,count
+mathematical checks,optimal,6
+mathematical checks,infeasible,2
+medium,optimal,84
+scale,optimal,500
+scale,timeout,4
+superseded timing,optimal,120
+superseded timing,timeout,6
+reference,optimal,1135
+reference,infeasible,29
+reference,no_route,18
+reference bridge,optimal,60
+additional eligibility,ready,74
+additional eligibility,zero_train,26
+additional eligibility,missing_train,20
+additional original 16,optimal,1057
+additional original 16,infeasible,127
+time and modules,optimal,265
+time and modules,infeasible,31
+ties,optimal,128
+aviation pilot,optimal,64
+aviation pilot,infeasible,16

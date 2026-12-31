@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="recovery" name="recovery">
+    <mxGraphModel pageWidth="1000" pageHeight="440" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a" value="Cancelled flight 1&#10;Earlier deadline" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#f8ecdc;strokeColor=#91652d;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="5" y="6" width="194" height="62" />
+        </mxCell>
+        <mxCell id="b" value="Cancelled flight 2&#10;Later deadline" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#f8ecdc;strokeColor=#91652d;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="5" y="104" width="194" height="62" />
+        </mxCell>
+        <mxCell id="hold" value="Freight held&#10;at origin" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="254" y="50" width="134" height="73" />
+        </mxCell>
+        <mxCell id="flight" value="Later passenger flight&#10;Shared belly capacity" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="446" y="0" width="249" height="68" />
+        </mxCell>
+        <mxCell id="road" value="Truck transfer&#10;Loading and travel" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="446" y="106" width="249" height="66" />
+        </mxCell>
+        <mxCell id="delivered" value="Arrival by each&#10;original deadline" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e5f0e9;strokeColor=#3e7163;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="748" y="50" width="233" height="73" />
+        </mxCell>
+        <mxCell id="arrow8" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="199" y="37" />
+            <mxPoint as="targetPoint" x="254" y="69" />
+            <Array as="points">
+              <mxPoint x="227" y="37" />
+              <mxPoint x="227" y="69" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow9" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="199" y="135" />
+            <mxPoint as="targetPoint" x="254" y="104" />
+            <Array as="points">
+              <mxPoint x="227" y="135" />
+              <mxPoint x="227" y="104" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow10" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="388" y="70" />
+            <mxPoint as="targetPoint" x="446" y="34" />
+            <Array as="points">
+              <mxPoint x="415" y="70" />
+              <mxPoint x="415" y="34" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow11" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="388" y="104" />
+            <mxPoint as="targetPoint" x="446" y="139" />
+            <Array as="points">
+              <mxPoint x="415" y="104" />
+              <mxPoint x="415" y="139" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow12" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="695" y="34" />
+            <mxPoint as="targetPoint" x="748" y="70" />
+            <Array as="points">
+              <mxPoint x="722" y="34" />
+              <mxPoint x="722" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow13" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="695" y="139" />
+            <mxPoint as="targetPoint" x="748" y="104" />
+            <Array as="points">
+              <mxPoint x="722" y="139" />
+              <mxPoint x="722" y="104" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="book" value="Activate services&#10;and reserve space" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="5" y="219" width="298" height="66" />
+        </mxCell>
+        <mxCell id="state" value="Observe freight volumes&#10;and usable capacity" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#f8ecdc;strokeColor=#91652d;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="345" y="219" width="298" height="66" />
+        </mxCell>
+        <mxCell id="move" value="Assign flows to&#10;timely movements" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e5f0e9;strokeColor=#3e7163;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="684" y="219" width="297" height="66" />
+        </mxCell>
+        <mxCell id="arrow17" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="303" y="252" />
+            <mxPoint as="targetPoint" x="345" y="252" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow18" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="643" y="252" />
+            <mxPoint as="targetPoint" x="684" y="252" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

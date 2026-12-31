@@ -1,0 +1,2 @@
+vehicle_type,co2_kg_per_short_ton_mile,ch4_g_per_short_ton_mile,n2o_g_per_short_ton_mile,gwp_ch4,gwp_n2o,kgco2e_per_short_ton_mile,source
+Medium- and Heavy-Duty Truck,0.186,0.0016,0.0054,28,265,0.1874758,EPA GHG Emission Factors Hub 2025 Table 10 row 425 and Table 11
