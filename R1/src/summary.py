@@ -101,7 +101,8 @@ def register(main,extra):
     status('additional original 16',main.status)
     is_tie=extra.method.isin(['early','late'])
     status('time and modules',extra.loc[~is_tie].status)
-    status('ties',extra.loc[is_tie].status)
+    status('robust ties',extra.loc[is_tie].status)
+    status('nominal ties',read('matched').query('rule=="nominal"').status)
     if (TABLES/'frontier.csv').exists():
         charges=read('frontier')
         status('separate objectives and budgets',charges.loc[charges.case!='price1'].status)

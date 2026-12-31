@@ -5,93 +5,94 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="pre" value="Certify path deletion&#10;Build the master" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="10" y="0" width="245" height="71" />
+        <mxCell id="pre" value="Certify deletions&#10;Build the master" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="246" height="68" />
         </mxCell>
-        <mxCell id="master" value="Optimize preparation&#10;Update the lower bound" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="330" y="0" width="284" height="71" />
+        <mxCell id="master" value="Solve the master&#10;Update the lower bound" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="335" y="0" width="299" height="68" />
         </mxCell>
-        <mxCell id="rec" value="Check every state&#10;at this preparation" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="687" y="0" width="290" height="71" />
+        <mxCell id="state" value="Solve dispatch&#10;for each state" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="723" y="0" width="263" height="68" />
         </mxCell>
-        <mxCell id="def" value="Service deficit&#10;Add a feasibility cut" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#f8ecdc;strokeColor=#91652d;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="687" y="121" width="290" height="73" />
-        </mxCell>
-        <mxCell id="opt" value="Cost underestimate&#10;Add an optimality cut" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#f8ecdc;strokeColor=#91652d;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="687" y="242" width="290" height="73" />
-        </mxCell>
-        <mxCell id="test" value="Update the incumbent&#10;Check the global gap" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="330" y="242" width="284" height="73" />
-        </mxCell>
-        <mxCell id="end" value="Gap closed&#10;Return the best plan" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e5f0e9;strokeColor=#3e7163;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="10" y="242" width="245" height="73" />
-        </mxCell>
-        <mxCell id="arrow9" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+        <mxCell id="arrow5" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="255" y="36" />
-            <mxPoint as="targetPoint" x="330" y="36" />
+            <mxPoint as="sourcePoint" x="246" y="34" />
+            <mxPoint as="targetPoint" x="335" y="34" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="arrow10" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+        <mxCell id="arrow6" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="614" y="36" />
-            <mxPoint as="targetPoint" x="687" y="36" />
+            <mxPoint as="sourcePoint" x="634" y="34" />
+            <mxPoint as="targetPoint" x="723" y="34" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="arrow11" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+        <mxCell id="def" value="Service deficit&#10;Collect feasibility cut" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#fbf0e8;strokeColor=#a64728;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="723" y="109" width="263" height="84" />
+        </mxCell>
+        <mxCell id="opt" value="Cost underestimated&#10;Collect optimality cut" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#fbf0e8;strokeColor=#a64728;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="723" y="193" width="263" height="84" />
+        </mxCell>
+        <mxCell id="arrow9" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="831" y="71" />
-            <mxPoint as="targetPoint" x="831" y="121" />
+            <mxPoint as="sourcePoint" x="854" y="68" />
+            <mxPoint as="targetPoint" x="854" y="109" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="arrow12" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+        <mxCell id="inc" value="Update best cost only if&#10;all states are feasible" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e9f2f5;strokeColor=#294e64;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="335" y="109" width="299" height="69" />
+        </mxCell>
+        <mxCell id="arrow11" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="977" y="36" />
-            <mxPoint as="targetPoint" x="977" y="279" />
+            <mxPoint as="sourcePoint" x="723" y="143" />
+            <mxPoint as="targetPoint" x="634" y="143" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="check" value="Global gap within&#10;tolerance?" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e1f1ed;strokeColor=#147565;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="335" y="211" width="299" height="66" />
+        </mxCell>
+        <mxCell id="arrow13" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="484" y="178" />
+            <mxPoint as="targetPoint" x="484" y="211" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" value="Return the best&#10;feasible booking" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#e1f1ed;strokeColor=#147565;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="211" width="246" height="66" />
+        </mxCell>
+        <mxCell id="arrow15" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="335" y="244" />
+            <mxPoint as="targetPoint" x="246" y="244" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yes" value="Yes" style="rounded=0;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250.5" y="208" width="77" height="32" />
+        </mxCell>
+        <mxCell id="add" value="Add all new cuts&#10;to the master" style="rounded=0;html=0;whiteSpace=wrap;fillColor=#fbf0e8;strokeColor=#a64728;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="109" width="246" height="63" />
+        </mxCell>
+        <mxCell id="arrow18" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="381" y="211" />
+            <mxPoint as="targetPoint" x="123" y="172" />
             <Array as="points">
-              <mxPoint x="1008" y="36" />
-              <mxPoint x="1008" y="279" />
+              <mxPoint x="381" y="193" />
+              <mxPoint x="123" y="193" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="arrow13" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
+        <mxCell id="no" value="No" style="rounded=0;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="254.0" y="155" width="68" height="32" />
+        </mxCell>
+        <mxCell id="arrow20" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2;html=0;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="687" y="158" />
-            <mxPoint as="targetPoint" x="578" y="71" />
+            <mxPoint as="sourcePoint" x="123" y="109" />
+            <mxPoint as="targetPoint" x="381" y="68" />
             <Array as="points">
-              <mxPoint x="578" y="158" />
+              <mxPoint x="123" y="89" />
+              <mxPoint x="381" y="89" />
             </Array>
           </mxGeometry>
-        </mxCell>
-        <mxCell id="arrow14" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="687" y="279" />
-            <mxPoint as="targetPoint" x="513" y="71" />
-            <Array as="points">
-              <mxPoint x="649" y="279" />
-              <mxPoint x="649" y="183" />
-              <mxPoint x="513" y="183" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="arrow15" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;dashed=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="729" y="71" />
-            <mxPoint as="targetPoint" x="382" y="242" />
-            <Array as="points">
-              <mxPoint x="729" y="94" />
-              <mxPoint x="382" y="94" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="arrow16" style="endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="330" y="279" />
-            <mxPoint as="targetPoint" x="255" y="279" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="accept" value="All states feasible" style="rounded=0;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=1.8;fontSize=20;fontFamily=Times New Roman;fontColor=#102e40;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="158" y="138" width="208" height="50" />
         </mxCell>
       </root>
     </mxGraphModel>

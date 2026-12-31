@@ -28,8 +28,8 @@ def box(key,x,y,w,h,words,fill='#e9f2f5',border='#294e64',size=20):
     et.SubElement(shape,'mxGeometry',x=str(x),y=str(y),width=str(w),height=str(h),attrib={'as':'geometry'})
 
 
-def arrow(*points,dash=False):
-    style='endArrow=block;endFill=1;strokeColor=#385769;strokeWidth=2.0;html=0;'+('dashed=1;' if dash else '')
+def arrow(*points,dash=False,tip='block',color='#385769',width=2):
+    style=f'endArrow={tip};endFill=1;strokeColor={color};strokeWidth={width};html=0;'+('dashed=1;' if dash else '')
     edge=et.SubElement(root,'mxCell',id='arrow'+str(len(root)),style=style,edge='1',parent='1')
     geo=et.SubElement(edge,'mxGeometry',relative='1',attrib={'as':'geometry'})
     for label,(x,y) in [('sourcePoint',points[0]),('targetPoint',points[-1])]:
@@ -74,40 +74,63 @@ def export(name):
     subprocess.run([args.inkscape,str(src.with_suffix('.svg')),'--export-area-drawing','--export-latex','--export-filename='+str(src.with_suffix('.pdf'))],check=True)
 
 
+ink='#163f5c'
+teal='#147565'
+rust='#a64728'
+
+
+def text(key,x,y,w,words):
+    box(key,x-w/2,y-16,w,32,words,'none','none')
+
+
 chart,root=layout('recovery')
-box('a',5,6,194,62,'Cancelled flight 1\nEarlier deadline','#f8ecdc','#91652d')
-box('b',5,104,194,62,'Cancelled flight 2\nLater deadline','#f8ecdc','#91652d')
-box('hold',254,50,134,73,'Freight held\nat origin')
-box('flight',446,0,249,68,'Later passenger flight\nShared belly capacity')
-box('road',446,106,249,66,'Truck transfer\nLoading and travel')
-box('delivered',748,50,233,73,'Arrival by each\noriginal deadline','#e5f0e9','#3e7163')
-arrow((199,37),(227,37),(227,69),(254,69))
-arrow((199,135),(227,135),(227,104),(254,104))
-arrow((388,70),(415,70),(415,34),(446,34))
-arrow((388,104),(415,104),(415,139),(446,139))
-arrow((695,34),(722,34),(722,70),(748,70))
-arrow((695,139),(722,139),(722,104),(748,104))
-box('book',5,219,298,66,'Activate services\nand reserve space')
-box('state',345,219,298,66,'Observe freight volumes\nand usable capacity','#f8ecdc','#91652d')
-box('move',684,219,297,66,'Assign flows to\ntimely movements','#e5f0e9','#3e7163')
-arrow((303,252),(345,252))
-arrow((643,252),(684,252))
+# Spacing denotes event order, not elapsed time.
+box('day',0,0,387,39,'Austin   /   Day of cancellation','#e7eef3','none')
+box('night',393,0,593,39,'Dallas–Fort Worth   /   Next day','#e1f1ed','none')
+for x,w,top,bottom,key in [(62,122,'Cancelled','05:00','one'),(194,132,'Cancelled','09:00','two'),
+                            (322,120,'Booking','20:36','close'),(464,128,'Truck','02:05','road'),
+                            (610,140,'First due','05:00','due1'),(770,128,'Flight','08:15','air'),
+                            (915,142,'Second due','09:00','due2')]:
+    text(key,x,67,w,top)
+    text(key+'time',x,94,w,bottom)
+    arrow((x,115),(x,238),dash=True,tip='none',color='#97aab3',width=1.5)
+for y,x0,x1,code in [(145,62,610,'a'),(211,194,915,'b')]:
+    arrow((x0,y),(x1,y),tip='none',color=ink,width=5)
+    box('release'+code,x0-7,y-7,14,14,'',ink,ink)
+    arrow((x1,y-18),(x1,y+18),color=ink,tip='none',width=5)
+    box('truck'+code,455,y-9,18,18,'',teal,teal)
+arrow((610,145),(751,145),dash=True,tip='none',color=rust)
+arrow((760,135),(780,155),tip='none',color=rust,width=4)
+arrow((760,155),(780,135),tip='none',color=rust,width=4)
+text('late',865,145,144,'Too late')
+box('flight',761,202,18,18,'',teal,teal)
+text('second',85,211,162,'Second load')
+text('first',126,166,122,'First load')
+box('book',0,263,292,54,'Activate and reserve','#e7eef3',ink)
+box('state',352,263,284,54,'Observe loads and space','#fbf0e8',rust)
+box('move',696,263,290,54,'Dispatch by deadline','#e1f1ed',teal)
+arrow((292,290),(352,290))
+arrow((636,290),(696,290))
 export('recovery')
+
 chart,root=layout('separation')
-box('pre',10,0,245,71,'Certify path deletion\nBuild the master')
-box('master',330,0,284,71,'Optimize preparation\nUpdate the lower bound')
-box('rec',687,0,290,71,'Check every state\nat this preparation')
-box('def',687,121,290,73,'Service deficit\nAdd a feasibility cut','#f8ecdc','#91652d')
-box('opt',687,242,290,73,'Cost underestimate\nAdd an optimality cut','#f8ecdc','#91652d')
-box('test',330,242,284,73,'Update the incumbent\nCheck the global gap')
-box('end',10,242,245,73,'Gap closed\nReturn the best plan','#e5f0e9','#3e7163')
-arrow((255,36),(330,36))
-arrow((614,36),(687,36))
-arrow((831,71),(831,121))
-arrow((977,36),(1008,36),(1008,279),(977,279))
-arrow((687,158),(578,158),(578,71))
-arrow((687,279),(649,279),(649,183),(513,183),(513,71))
-arrow((729,71),(729,94),(382,94),(382,242),dash=True)
-arrow((330,279),(255,279))
-box('accept',158,138,208,50,'All states feasible','none','none')
+box('pre',0,0,246,68,'Certify deletions\nBuild the master')
+box('master',335,0,299,68,'Solve the master\nUpdate the lower bound')
+box('state',723,0,263,68,'Solve dispatch\nfor each state')
+arrow((246,34),(335,34))
+arrow((634,34),(723,34))
+box('def',723,109,263,84,'Service deficit\nCollect feasibility cut','#fbf0e8',rust)
+box('opt',723,193,263,84,'Cost underestimated\nCollect optimality cut','#fbf0e8',rust)
+arrow((854,68),(854,109))
+box('inc',335,109,299,69,'Update best cost only if\nall states are feasible')
+arrow((723,143),(634,143))
+box('check',335,211,299,66,'Global gap within\ntolerance?','#e1f1ed',teal)
+arrow((484,178),(484,211))
+box('end',0,211,246,66,'Return the best\nfeasible booking','#e1f1ed',teal)
+arrow((335,244),(246,244))
+text('yes',289,224,77,'Yes')
+box('add',0,109,246,63,'Add all new cuts\nto the master','#fbf0e8',rust)
+arrow((381,211),(381,193),(123,193),(123,172))
+text('no',288,171,68,'No')
+arrow((123,109),(123,89),(381,89),(381,68))
 export('separation')

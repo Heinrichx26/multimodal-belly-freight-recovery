@@ -2,7 +2,7 @@
 
 ## Current replication materials
 
-Use [R1](R1/README.md) for the current model, data, documented policy adaptations, results and figures. The earlier 66.6–71.4% emissions reduction claim has been withdrawn. Its comparisons varied the timing of capacity decisions, objectives and aggregation. With bookings fixed before evaluation, robust preparation meets 35 targets in 64 common batches and nominal preparation meets 26. Pooled emission intensity is 266.24 and 254.16 kilograms of carbon dioxide equivalent per delivered short ton, respectively.
+Use [R1](R1/README.md) for the current model, data, documented policy adaptations, results and figures. The earlier 66.6–71.4% emissions reduction claim has been withdrawn. Its comparisons varied the timing of capacity decisions, objectives and aggregation. In 64 common batches, the initial solutions meet 35 targets under robust preparation and 26 under nominal preparation. Applying the same preference to both policies gives 35 versus 30 with earlier arrivals and 29 versus 23 with later arrivals. The corresponding changes in pooled emission intensity are +7.1% and −0.35%.
 
 ## Historical version
 

@@ -38,7 +38,7 @@
   \newcommand*\fsize{\dimexpr\f@size pt\relax}%
   \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
   \ifx\svgwidth\undefined%
-    \setlength{\unitlength}{749.92501831bp}%
+    \setlength{\unitlength}{740.84999084bp}%
     \ifx\svgscale\undefined%
       \relax%
     \else%
@@ -50,31 +50,40 @@
   \global\let\svgwidth\undefined%
   \global\let\svgscale\undefined%
   \makeatother%
-  \begin{picture}(1,0.31683166)%
+  \begin{picture}(1,0.28224336)%
     \lineheight{1}%
     \setlength\tabcolsep{0pt}%
     \put(0,0){\includegraphics[width=\unitlength,page=1]{separation.pdf}}%
-    \put(0.12341234,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Certify path deletion\end{tabular}}}}%
-    \put(0.12341234,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Build the master\end{tabular}}}}%
+    \put(0.12543025,0.24994937){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Certify deletions\end{tabular}}}}%
+    \put(0.12543025,0.22565296){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Build the master\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=2]{separation.pdf}}%
-    \put(0.46294628,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Optimize preparation\end{tabular}}}}%
-    \put(0.46294628,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update the lower bound\end{tabular}}}}%
+    \put(0.49139503,0.24994937){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Solve the master\end{tabular}}}}%
+    \put(0.49139503,0.22565296){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update the lower bound\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=3]{separation.pdf}}%
-    \put(0.82298228,0.28292827){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Check every state\end{tabular}}}}%
-    \put(0.82298228,0.25892587){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}at this preparation\end{tabular}}}}%
+    \put(0.86596478,0.24994937){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Solve dispatch\end{tabular}}}}%
+    \put(0.86596478,0.22565296){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}for each state\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=4]{separation.pdf}}%
-    \put(0.82298228,0.16091608){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Service deficit\end{tabular}}}}%
-    \put(0.82298228,0.13691368){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Add a feasibility cut\end{tabular}}}}%
+    \put(0.86596478,0.13150434){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Service deficit\end{tabular}}}}%
+    \put(0.86596478,0.10720793){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Collect feasibility cut\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=5]{separation.pdf}}%
-    \put(0.82298228,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cost underestimate\end{tabular}}}}%
-    \put(0.82298228,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Add an optimality cut\end{tabular}}}}%
+    \put(0.86596478,0.04646688){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cost underestimated\end{tabular}}}}%
+    \put(0.86596478,0.02217047){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Collect optimality cut\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=6]{separation.pdf}}%
-    \put(0.46294628,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update the incumbent\end{tabular}}}}%
-    \put(0.46294628,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Check the global gap\end{tabular}}}}%
+    \put(0.49139503,0.1385908){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update best cost only if\end{tabular}}}}%
+    \put(0.49139503,0.11429438){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}all states are feasible\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=7]{separation.pdf}}%
-    \put(0.12341234,0.03990398){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Gap closed\end{tabular}}}}%
-    \put(0.12341234,0.01590158){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Return the best plan\end{tabular}}}}%
+    \put(0.49139503,0.03735573){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Global gap within\end{tabular}}}}%
+    \put(0.49139503,0.01305931){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}tolerance?\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=8]{separation.pdf}}%
-    \put(0.25292529,0.14391438){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}All states feasible\end{tabular}}}}%
+    \put(0.12543025,0.03735573){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Return the best\end{tabular}}}}%
+    \put(0.12543025,0.01305931){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}feasible booking\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{separation.pdf}}%
+    \put(0.29398664,0.04545453){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Yes\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{separation.pdf}}%
+    \put(0.12543025,0.14162785){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Add all new cuts\end{tabular}}}}%
+    \put(0.12543025,0.11733143){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}to the master\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{separation.pdf}}%
+    \put(0.29246811,0.09910912){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}No\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{separation.pdf}}%
   \end{picture}%
 \endgroup%

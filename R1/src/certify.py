@@ -12,6 +12,19 @@ def prefix(net,z):
     return np.minimum(total,cuts.min(1)),cuts
 
 
+def booking_choices(net, held, meta, base):
+    priority = np.array([(v['time'] - meta['at']) / 1440 for v in meta['options']])
+    choices = {}
+    for sign, name in [(1, 'early'), (-1, 'late')]:
+        ans = extensive(replace(net, f=net.f + sign * 1e-5 * priority))
+        rec = shrink(ans)
+        if ans['z'] is not None:
+            cost = net.cost(ans['z']) + max(ans['flow'] @ net.c)
+            rec.update(delta=cost - base['objective'], test=score(held, meta, ans['z']))
+        choices[name] = rec
+    return choices
+
+
 def run_checks(job):
     group,g=job
     id=g['id']
@@ -36,15 +49,7 @@ def run_checks(job):
         maximum,_=prefix(net,np.array(base['z']))
         assert min(maximum/net.d.sum(1))>=.8-1e-6
         if group=='annual':
-            # Positive and negative perturbations select alternative first-stage optima.
-            priority=np.array([(v['time']-meta['at'])/1440 for v in meta['options']])
-            for sign,name in [(1,'early'),(-1,'late')]:
-                ans=extensive(replace(net,f=net.f+sign*1e-5*priority))
-                rec=shrink(ans)
-                if ans['z'] is not None:
-                    cost=net.cost(ans['z'])+max(ans['flow']@net.c)
-                    rec.update(delta=cost-base['objective'],test=score(held,meta,ans['z']))
-                result[name]=rec
+            result.update(booking_choices(net, held, meta, base))
     return result
 
 

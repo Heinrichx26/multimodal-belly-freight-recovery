@@ -38,7 +38,7 @@
   \newcommand*\fsize{\dimexpr\f@size pt\relax}%
   \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
   \ifx\svgwidth\undefined%
-    \setlength{\unitlength}{733.34999084bp}%
+    \setlength{\unitlength}{740.84999084bp}%
     \ifx\svgscale\undefined%
       \relax%
     \else%
@@ -50,36 +50,53 @@
   \global\let\svgwidth\undefined%
   \global\let\svgscale\undefined%
   \makeatother%
-  \begin{picture}(1,0.29331151)%
+  \begin{picture}(1,0.32182628)%
     \lineheight{1}%
     \setlength\tabcolsep{0pt}%
     \put(0,0){\includegraphics[width=\unitlength,page=1]{recovery.pdf}}%
-    \put(0.10012273,0.25761914){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled flight 1\end{tabular}}}}%
-    \put(0.10012273,0.23307424){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Earlier deadline\end{tabular}}}}%
+    \put(0.19680097,0.29246811){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Austin / Day of cancellation\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=2]{recovery.pdf}}%
-    \put(0.10012273,0.15739414){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled flight 2\end{tabular}}}}%
-    \put(0.10012273,0.13284924){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Later deadline\end{tabular}}}}%
+    \put(0.69892692,0.29246811){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Dallas–Fort Worth / Next day\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=3]{recovery.pdf}}%
-    \put(0.32409491,0.20648393){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Freight held\end{tabular}}}}%
-    \put(0.32409491,0.18193904){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}at origin\end{tabular}}}}%
+    \put(0.06367686,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=4]{recovery.pdf}}%
-    \put(0.57925957,0.26068725){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Later passenger flight\end{tabular}}}}%
-    \put(0.57925957,0.23614235){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Shared belly capacity\end{tabular}}}}%
+    \put(0.06367686,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}05:00\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=5]{recovery.pdf}}%
-    \put(0.57925957,0.15330332){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Truck transfer\end{tabular}}}}%
-    \put(0.57925957,0.12875843){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Loading and travel\end{tabular}}}}%
+    \put(0.19730715,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Cancelled\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=6]{recovery.pdf}}%
-    \put(0.87993456,0.20648393){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Arrival by each\end{tabular}}}}%
-    \put(0.87993456,0.18193904){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}original deadline\end{tabular}}}}%
+    \put(0.19730715,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}09:00\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=7]{recovery.pdf}}%
-    \put(0.15330334,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Activate services\end{tabular}}}}%
-    \put(0.15330334,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}and reserve space\end{tabular}}}}%
+    \put(0.32688804,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Booking\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=8]{recovery.pdf}}%
-    \put(0.50102271,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Observe freight volumes\end{tabular}}}}%
-    \put(0.50102271,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}and usable capacity\end{tabular}}}}%
+    \put(0.32688804,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20:36\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=9]{recovery.pdf}}%
-    \put(0.84720803,0.03773777){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Assign flows to\end{tabular}}}}%
-    \put(0.84720803,0.01319287){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}timely movements\end{tabular}}}}%
+    \put(0.47064184,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Truck\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=10]{recovery.pdf}}%
+    \put(0.47064184,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}02:05\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{recovery.pdf}}%
+    \put(0.61844504,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}First due\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{recovery.pdf}}%
+    \put(0.61844504,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}05:00\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{recovery.pdf}}%
+    \put(0.78042115,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Flight\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{recovery.pdf}}%
+    \put(0.78042115,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}08:15\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{recovery.pdf}}%
+    \put(0.927212,0.24488763){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Second due\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{recovery.pdf}}%
+    \put(0.927212,0.21755416){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}09:00\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=17]{recovery.pdf}}%
+    \put(0.87659446,0.16592427){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Too late\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=18]{recovery.pdf}}%
+    \put(0.08696092,0.09910913){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Second load\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=19]{recovery.pdf}}%
+    \put(0.1284673,0.14466491){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}First load\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=20]{recovery.pdf}}%
+    \put(0.14871432,0.01913342){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Activate and reserve\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=21]{recovery.pdf}}%
+    \put(0.50101236,0.01913342){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Observe loads and space\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=22]{recovery.pdf}}%
+    \put(0.85229805,0.01913342){\color[rgb]{0.0627451,0.18039216,0.25098039}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Dispatch by deadline\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=23]{recovery.pdf}}%
   \end{picture}%
 \endgroup%

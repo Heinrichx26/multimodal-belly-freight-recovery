@@ -17,7 +17,8 @@ additional original 16,optimal,1057
 additional original 16,infeasible,127
 time and modules,optimal,265
 time and modules,infeasible,31
-ties,optimal,128
+robust ties,optimal,128
+nominal ties,optimal,128
 separate objectives and budgets,optimal,256
 separate objectives and budgets,infeasible,30
 aviation pilot,optimal,64
