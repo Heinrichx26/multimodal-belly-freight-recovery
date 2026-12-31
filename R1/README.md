@@ -58,6 +58,8 @@ python src/frontier.py --pilot
 python src/frontier.py
 python src/slack.py --pilot
 python src/slack.py
+python src/budget_check.py --pilot
+python src/budget_check.py
 python src/summary.py
 python src/plots.py rebuilt_figures
 ```
@@ -70,4 +72,5 @@ python src/plots.py rebuilt_figures
 - `state_certificates.csv` checks all 1,639 planning states against the cumulative deadline bounds. Empty threshold fields represent unbounded requirements. `status.csv` counts cases by stage. Eligibility counts refer to batches. Repeat solves, pilot solves, original timings and replacement timings have separate rows. Detailed JSON retains master histories, preparation quantities and return statuses. `results/audit` documents matched observations, airport totals, aircraft differences and earlier results.
 - In the additional charge sensitivity, the access index includes opening and reserved space. The physical objective includes committed vehicle emissions. For 74 batches we solve each objective alone, then the weighted problem with charge multiplier five. The minimum feasible access charge plus a tolerance of 1e-8 caps a fourth emissions solve in 64 batches. The 286 solves give 256 optima and 30 infeasibilities. The two pilot cases are reused. The price1 rows in `frontier.csv` are the original solutions, excluded from the new solve count. The price0 solution may reserve unused free space, so only its physical value is informative. Separate worst-state emissions across the 64 groups sum to 5,660.26 kilograms for the unit multiplier and both emission minima. The sums refer to planning stress states.
 - On the common 64 batches, robust and nominal bookings meet 35 and 26 targets, delivering 15.548 and 8.414 short tons. Their pooled intensities are 266.24 and 254.16 kilograms of carbon dioxide equivalent per delivered short ton. `monthly_change.csv` preserves increases, decreases and unchanged deficits. Monthly intensity averages monthly ratios with positive delivery. Pooled intensity divides all physical emissions by all delivered tons, including vehicle commitments for zero-delivery groups.
+- `budget_check.csv` verifies the robust deadline test under separate integer budgets. For each prefix, a demand group contributes the absolute value of its net exposure. A supply group contributes only the reserved volume lost after its capacity shock. Add the largest exposures allowed by each budget to the nominal required volume less reserved space. Positive values give a shortfall. The script compares this calculation to enumeration on 86 full preparations, 79 feasible nominal bookings and 76 feasible robust bookings. Budgets from zero to three on each side give 3,856 plan and budget combinations and 33,632 prefix comparisons. These checks reuse the stored plans. Only the unit budgets define the reference comparison.
 
