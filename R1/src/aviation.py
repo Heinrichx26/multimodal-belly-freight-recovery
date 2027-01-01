@@ -48,17 +48,19 @@ def states(d,K,classes,gd=1,gc=1,amp=.15):
 
 
 def build(g,folder,*,hours=24,handling=60,speed=50,delay=0,weight=220,fraction=.5,
-          fee=1.,exclude='',gd=1,gc=1,amp=.15,emergency=False,pooled=False):
+          fee=1.,exclude='',gd=1,gc=1,amp=.15,emergency=False,pooled=False,
+          evaluation_loading=None):
     table=rates(folder)
     items=g['items']
     m=g['month']
     def lookup(row,year):
         month=(pd.Timestamp('2025-01-01')+pd.Timedelta(minutes=row['release']-int(row['hhmm']==2400))).month
         return table.get((year,month,row['carrier'],row['origin'],row['dest']))
-    def cap(rate):
+    def cap(rate, passenger_weight=weight, available=fraction):
         if not rate:
             return 0.
-        return fraction*max(0.,(rate.payload-weight*rate.passengers-rate.freight-rate.mail)/2000/rate.legs)
+        return available*max(0.,(rate.payload-passenger_weight*rate.passengers-rate.freight-rate.mail)/2000/rate.legs)
+    evaluation_loading = evaluation_loading or (weight, fraction)
     d=np.array([[a.tons if (a:=lookup(row,year)) else np.nan for row in items] for year in (2024,2025)])
     meta=dict(id=g['id'],n=len(items),known=np.isfinite(d).sum(1),quantity=np.nansum(d,axis=1),
               date=g['date'],lane=f"{g['origin']}-{g['dest']}",m=m,span=g['at']-items[0]['release'])
@@ -94,7 +96,7 @@ def build(g,folder,*,hours=24,handling=60,speed=50,delay=0,weight=220,fraction=.
         mode='connect' if alternative else ('incumbent' if v['carrier'] in carriers else 'partner')
         key=[v[t] for t in ('origin','dest','carrier','flight','release')]
         historical=lookup(v,2024)
-        option(mode,key,cap(historical),cap(lookup(v,2025)) if ready else 0.,arrival,
+        option(mode,key,cap(historical),cap(lookup(v,2025), *evaluation_loading) if ready else 0.,arrival,
                arrival+v['arr_delay'] if ready else INF,air(v['miles'])+(road(miles) if miles else 0),
                0.,['incumbent','partner','connect'].index(mode),miles=v['miles'],ground=miles,
                load=historical.passengers/historical.seats if historical else 0.)

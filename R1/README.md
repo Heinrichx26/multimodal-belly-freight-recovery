@@ -71,6 +71,10 @@ python src/slack.py --pilot
 python src/slack.py
 python src/budget_check.py --pilot
 python src/budget_check.py
+python src/allocation.py --pilot
+python src/allocation.py
+python src/loading.py --pilot
+python src/loading.py
 python src/reserve.py --pilot
 python src/reserve.py --workers 8
 python src/protection.py --pilot
@@ -94,6 +98,11 @@ python src/plots.py rebuilt_figures
 - `results/tables/comparisons.csv` pairs the same batches by policy and arrival preference. The reference column identifies the comparator for percentage-point changes. Resample the twelve complete months in pairs 10,000 times with seed 2165 and recalculate the difference in the fraction of targets met. The lower and upper percentiles describe variation across months of this calendar. The minimum and maximum omit one month at a time. The six analysis groups overlap. The 997 feasible drawn groups comprise 966 with the existing truck fleet and 31 needing additional trucks. The 84 longer-window cases comprise the latter 31 and 53 with a binding deadline.
 
 ### Network and aviation records
+
+- `dispatch_order.csv` checks both release orders in all 1,477 planning states of the 76 feasible robust bookings. Compare the maximum transport cost in each batch only when all its states meet the target. Otherwise use the largest deficit in the batch. The selected flag identifies the first state of highest minimum dispatch cost. The two orders use the same bookings and resolve price ties by the original path order.
+- `load_states.csv` covers 9,484 positive load and state combinations. Each row reports estimated tons, timely reservations in the booked schedule, the initial share, the separately optimized lower and upper shares, and a share from a maximin dispatch. The cost tolerance is 1e-8. The 1e-7 reporting tolerance applies to shares and service deficits. The extrema for distinct loads need not be jointly attainable. In `load_evaluation.csv` each positive load appears once at the evaluation rates. The met flag refers to its batch.
+- `loading.csv` evaluates the same bookings and operating records at nine passenger weight and available space combinations. Only evaluation capacities change. For each of the 684 cases the two solves give maximum volume and least cost at the attainable target. The central combination must reproduce the archived results. The four pilot batches for the allocation and loading checks are included once in each full file.
+- `policy_differences.csv` reports absolute gaps between two pairs of policies for each common batch under each pricing objective. Array columns give the largest absolute component difference. Activation and reservation refer to the advance decision, used and volume to flows by movement and by demand, and the other fields to totals. Compare components at 1e-7.
 
 - `results/scale` uses three network families, four sizes, three seeded designs and two repeats. Seeds are 2165 plus 1,000 times the family index plus ten times the number of demands plus the design index, with indices starting at zero. EF denotes the extensive formulation and BD denotes Benders decomposition. The four suffixes denote all paths, pairwise deletion, both certificate checks and both checks with two initial inequalities. `results/tables/computing.csv` includes the six eight-demand pilot instances separately. The 504 main solves produced 500 optima and four limits without incumbents. `results/timer_before` and `results/smoke/timer.json` preserve superseded readings and the three-second timer check. The corrected run replaced all 126 solves at 48 demands. `timing_rerun.csv` matches their identifiers when the old records are present.
 - `results/anchor`, `results/outage` and `results/bridge` support the twelve reference batches, cancellation and capacity tests, and the separate 60 reconciliation solves. The long files `variants.csv`, `flows.csv`, `slack.csv` and `reconciliation.csv` are in `results/tables`. In `slack.csv`, integrated is a feasible extensive-form allocation, dispatch is the state minimum at the same booking, and excess is the difference in state costs. For two state and supply combinations in April, separate dispatch reduces cost from 0.840 to 0.800 at the same booking. A first validation stopped because it required every integrated state allocation to have minimum cost. The revised test checks the minimum in each state and the common worst-cost bound separately. Prices refer to the state minimum. A zero marginal saving at a tight bound can arise with equally priced alternatives.
