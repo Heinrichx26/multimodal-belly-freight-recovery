@@ -9,6 +9,8 @@ python -m pip install -r requirements.txt
 python src/smoke.py
 python src/report.py
 python src/summary.py
+python src/complete.py --summary
+python src/reserve_summary.py
 python src/plots.py rebuilt_figures
 ```
 
@@ -16,15 +18,17 @@ The smoke test enumerates opening choices, compares them to the integrated formu
 
 ## Data and selection
 
-The prepared inputs in `data/panel` and `data/pilot` are sufficient for all optimizations. `data/design.md` specifies timing, exclusions and the common evaluation rule. Batch names give the month and rank. Rank 00 identifies the twelve original carrier-specific groups in `data/anchors.csv`. Ranks 01–10 identify the additional airport-pair groups. Times are minutes from the start of 2025 at the origin. Traffic and service capacities are estimated at carrier, directional route and calendar month level. The historical operating record supplies schedules, delays and disruptions. Reservation decisions and stress tests are simulations. One short ton is 2,000 pounds.
+The prepared inputs in `data/panel`, `data/validation` and `data/pilot` are sufficient for all optimizations. `data/design.md` specifies timing, exclusions and the common evaluation rule. Batch names give the month and rank. Rank 00 identifies the twelve original carrier-specific groups in `data/anchors.csv`. Ranks 01–10 identify the additional airport-pair groups. Times are minutes from the start of 2025 at the origin. Traffic and service capacities are estimated at carrier, directional route and calendar month level. The historical operating record supplies schedules, delays and disruptions. Reservation decisions and stress tests are simulations. One short ton is 2,000 pounds.
 
 `data/open_data_manifest.csv` supplies source addresses, target names and checksums of the acquisition snapshots. Original monthly archives are available from the United States Bureau of Transportation Statistics. Retrieve the thirteen on-time files from January 2025 through January 2026, the twenty-four T-100 domestic segment files for 2024–25 and the OurAirports location table. Save each at its indicated path from this directory. The January 2026 file covers the December boundary. Source archives may be revised. The archive includes the filtered coordinates, aircraft and route aggregates, selected schedule records and the grouped San Francisco airport series. The source agencies retain their applicable data terms. OurAirports releases its data into the public domain. The repository MIT license covers the research code. The eleven-hour driving screen follows [49 CFR 395.3](https://www.law.cornell.edu/cfr/text/49/395.3).
 
-To rebuild from the monthly archives, run the following two commands before the aviation pilot. The pilot uses the complete monthly calibration panel.
+To rebuild from the monthly archives, run the following commands before the aviation pilot. The pilot uses the complete monthly calibration panel.
 
 ```sh
 python src/prepare.py data --smoke
 python src/prepare.py data
+python src/draw_batches.py data --pilot
+python src/draw_batches.py data
 ```
 
 The two CSV files in `data/emissions` supply the truck and aircraft factors. The 2025 United States Environmental Protection Agency workbook gives the vehicle-mile, short-ton-mile and aircraft rows at 422, 425 and 428 and the global warming potentials at rows 8 and 9. To independently regenerate the 70 aircraft entries, install `openap==2.6.0` and `openpyxl==3.1.5`. Obtain the 2025 workbook at the indicated hub and run `python src/factors.py data/emissions/epa_ghg_emission_factors_hub_2025.xlsx --pilot`, then repeat without `--pilot`. OpenAP uses the E75L drag polar for E170 and the B752 drag polar for B763 through its synonym table. The script checks both truck factors and the aircraft grid, and writes new values in `results/factors`. `data/previous` contains the earlier monthly and run-level performance tables solely for the reconciliation in `src/audit.py`. Its 1,882 rows include overlapping files and 14 failure rows. Each archival row is counted as recorded.
@@ -43,6 +47,11 @@ python src/run.py scale --size 4 --workers 6
 python src/run.py scale --size 12 --workers 7
 python src/run.py scale --size 24 --workers 8
 python src/run.py scale --size 48 --workers 6
+python src/complete.py --pilot
+python src/complete.py
+python src/complete.py --pilot --every
+python src/complete.py --every
+python src/complete.py --summary
 python src/interruptions.py --pilot
 python src/interruptions.py
 python src/bridge.py --pilot
@@ -62,11 +71,29 @@ python src/slack.py --pilot
 python src/slack.py
 python src/budget_check.py --pilot
 python src/budget_check.py
+python src/reserve.py --pilot
+python src/reserve.py --workers 8
+python src/protection.py --pilot
+python src/protection.py
+python src/extension.py --pilot
+python src/extension.py
+python src/reserve_summary.py --pilot
+python src/reserve_summary.py
 python src/summary.py
 python src/plots.py rebuilt_figures
 ```
 
 ## Reading the records
+
+### Full state products and flight losses
+
+- The complete-product experiment starts from the first screened Benders booking for each sampled design. Independent maximum-flow and minimum-cost solves check that booking over the product. The extensive model and Benders method with delayed checks run in opposite orders on the two repeats. An additional pair of runs scans all states on every iteration. All use the same certified paths. In `results/tables/complete.csv`, EF identifies the extensive model, All identifies the full scan and BD identifies delayed checks. A pilot flag distinguishes the six eight-demand designs. The JSON records in the complete and every folders contain histories and independent revaluations. Among 27 main designs, 16 sampled bookings fail at least one service constraint, one more has higher cost under the full product and ten attain the full optimum.
+- The files in `data/validation` hold an additional draw of 1,188 batches from 2025. Permute eligible groups in each month with seed 2165 plus the month number. Require at least two cancellations, complete prior rates and positive aggregate prior volume. Skip the three days on either side of any selected date at that origin, including the date itself. The exclusions include all 132 earlier batches across calendar months. Stop at 100 or exhaustion. The pilot reuses the first four drawn groups. The schedule extends into January at the year boundary. Rates always match the calendar month in the two fixed traffic years.
+- `results/reserve` contains one record per drawn group and per modelled ranked group. For positive evaluation volume, test the original 24-hour service ceiling before booking. A 48-hour calculation covers the 79 cases with insufficient capacity or no timely path. For the other 1,114 cases, hold each robust booking as a lower bound and minimize preparation expenditure for a further loss of any one flight in any planning state. The same arrival preference selects an optimum. Independently enumerate each deletion at the resulting booking. The 53 infeasible batches generate 106 infeasibilities across the two preferences. An interrupted evaluation of v10-050 left a record in this folder. A quantity was 1.71e-9 below zero after conversion to short tons. Constraining numerical drift to the original booking and activation limits and rechecking cost and service completed the batch.
+- In `results/tables/reserve.csv`, nominal and robust refer to the original two objectives. The funded rule spends up to the robust preparation cost on the nominal movements. The backup rule protects against another cancellation. The top rule spends up to the backup cost on the original robust movements. Both spending controls add space in arrival preference order until reaching capacity or the cap. The extended rule uses a 48-hour window and keeps existing truck commitments. The longer rule covers the separate groups below the original 24-hour target. The table distinguishes the minimum planning share, protection after a further loss and delivery under observed operation.
+- `results/tables/comparisons.csv` pairs the same batches by policy and arrival preference. The reference column identifies the comparator for percentage-point changes. Resample the twelve complete months in pairs 10,000 times with seed 2165 and recalculate the difference in the fraction of targets met. The lower and upper percentiles describe variation across months of this calendar. The minimum and maximum omit one month at a time. The six analysis groups overlap. The 997 feasible drawn groups comprise 966 with the existing truck fleet and 31 needing additional trucks. The 84 longer-window cases comprise the latter 31 and 53 with a binding deadline.
+
+### Network and aviation records
 
 - `results/scale` uses three network families, four sizes, three seeded designs and two repeats. Seeds are 2165 plus 1,000 times the family index plus ten times the number of demands plus the design index, with indices starting at zero. EF denotes the extensive formulation and BD denotes Benders decomposition. The four suffixes denote all paths, pairwise deletion, both certificate checks and both checks with two initial inequalities. `results/tables/computing.csv` includes the six eight-demand pilot instances separately. The 504 main solves produced 500 optima and four limits without incumbents. `results/timer_before` and `results/smoke/timer.json` preserve superseded readings and the three-second timer check. The corrected run replaced all 126 solves at 48 demands. `timing_rerun.csv` matches their identifiers when the old records are present.
 - `results/anchor`, `results/outage` and `results/bridge` support the twelve reference batches, cancellation and capacity tests, and the separate 60 reconciliation solves. The long files `variants.csv`, `flows.csv`, `slack.csv` and `reconciliation.csv` are in `results/tables`. In `slack.csv`, integrated is a feasible extensive-form allocation, dispatch is the state minimum at the same booking, and excess is the difference in state costs. For two state and supply combinations in April, separate dispatch reduces cost from 0.840 to 0.800 at the same booking. A first validation stopped because it required every integrated state allocation to have minimum cost. The revised test checks the minimum in each state and the common worst-cost bound separately. Prices refer to the state minimum. A zero marginal saving at a tight bound can arise with equally priced alternatives.

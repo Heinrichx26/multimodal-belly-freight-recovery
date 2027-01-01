@@ -138,7 +138,7 @@ def identity(size):
 
 
 def extensive(net, rho=.8, *, fixed=None, weights=None, static=False, floor=0.,
-              limit=30, budget=INF, relax_shared=False, discrete=False, budget_prices=None):
+              limit=30, budget=INF, relax_shared=False, discrete=False, budget_prices=None, tie=None):
     """Risk-neutral weights or worst case. Static uses a common recourse vector."""
     start, cpu = perf_counter(), process_time()
     n, p = net.D.shape
@@ -178,6 +178,11 @@ def extensive(net, rho=.8, *, fixed=None, weights=None, static=False, floor=0.,
     if weights is not None:
         obj[2*r:] = np.r_[0., np.kron(weights, net.c)]
     matrix = sp.bmat(block,format='csr')
+    if tie is not None:
+        priority, optimum = tie
+        matrix = sp.vstack([matrix, sp.csr_matrix(obj[None])], format='csr')
+        rhs = np.r_[rhs, optimum + 1e-9]
+        obj = np.r_[priority, np.zeros(len(obj)-r)]
     engine = Solver(obj, matrix, rhs, r, fixed)
     if discrete:
         engine.m.changeColsIntegrality(r, np.arange(r,2*r,dtype=np.int32), np.ones(r,dtype=np.uint8))
@@ -238,7 +243,7 @@ def service(net, s, rho=.8):
     return ceiling,eta['objective']
 
 
-def decompose(net,rho=.8,*,strengthen=False,limit=30):
+def decompose(net,rho=.8,*,strengthen=False,limit=30,initial_states=None):
     start,cpu = perf_counter(),process_time()
     n,p = net.D.shape
     k,r = net.b.shape
@@ -256,6 +261,11 @@ def decompose(net,rho=.8,*,strengthen=False,limit=30):
     upper,lower,best = INF,0.,None
     feas = opt = calls = nodes = 0
     master_time = sub_time = 0.
+    # Delay additional states until all active cuts hold at a master optimum.
+    active = set(range(k) if initial_states is None else map(int, initial_states))
+    if not active or min(active) < 0 or max(active) >= k:
+        raise ValueError('Invalid initial state indices')
+    complete_passes = 0
     status = 'timeout'
     build = perf_counter()-start
     def left():
@@ -277,7 +287,14 @@ def decompose(net,rho=.8,*,strengthen=False,limit=30):
         rows,limits = [],[]
         worst = 0.
         largest = 0.
-        for s in range(k):
+        def scan():
+            yield from sorted(active)
+            if not rows and len(active) < k:
+                yield from sorted(set(range(k)) - active)
+
+        checked = 0
+        for s in scan():
+            checked += 1
             rhs = np.r_[net.d[s],net.b[s]*z[:r],z[r:]]
             rec = cost.solve(left(),np.r_[rhs,-target[s]])
             calls += 1
@@ -299,6 +316,7 @@ def decompose(net,rho=.8,*,strengthen=False,limit=30):
             largest = max(largest,residual)
             if residual <= TOL:
                 continue
+            active.add(s)
             y = rec['dual']
             slope = np.r_[net.b[s]*y[n:n+r],y[n+r:n+2*r]]
             row = np.r_[slope,-float(feasible)]
@@ -314,7 +332,9 @@ def decompose(net,rho=.8,*,strengthen=False,limit=30):
                     feas += 1
         else:
             sub_time += perf_counter()-tick
-            if worst+net.cost(z)<upper:
+            if checked == k:
+                complete_passes += 1
+            if checked == k and worst+net.cost(z)<upper:
                 upper,best = worst+net.cost(z),z
             trace.append([len(trace)+1,lower,upper,feas,opt,largest,perf_counter()-start])
             if lower > upper+1e-5:
@@ -330,6 +350,7 @@ def decompose(net,rho=.8,*,strengthen=False,limit=30):
         sub_time += perf_counter()-tick
         break
     return dict(status=status,objective=upper,bound=lower,z=best,iterations=len(trace),feas=feas,opt=opt,
+                active=len(active),complete=complete_passes,
                 nodes=nodes,trace=trace,calls=calls,master=master_time,sub=sub_time,build=build,
                 wall=perf_counter()-start,cpu=process_time()-cpu)
 

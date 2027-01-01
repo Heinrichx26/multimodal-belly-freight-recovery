@@ -4,6 +4,8 @@
 
 Use [R1](R1/README.md) for the current model, data, documented policy adaptations, results and figures. The earlier 66.6–71.4% emissions reduction claim has been withdrawn. Its comparisons varied the timing of capacity decisions, objectives and aggregation. In 64 common batches, the initial solutions meet 35 targets under robust preparation and 26 under nominal preparation. Applying the same preference to both policies gives 35 versus 30 with earlier arrivals and 29 versus 23 with later arrivals. The corresponding changes in pooled emission intensity are +7.1% and −0.35%.
 
+The full uncertainty products for the 27 larger networks contain 24,111 states across designs. Checking inactive states whenever the initial set yields no fresh cut gives 54 certified optima in two runs per design. In a separate draw from the 2025 operating records, robust bookings meet 502 versus 443 targets under an early arrival preference and 468 versus 410 under a late preference across 1,050 matched batches. The archive includes spending controls, extra cancellations and delivery-window comparisons.
+
 ## Historical version
 
 The following instructions and root-level research folders document the earlier formulation. The original snapshot is available at [1a04f9f](https://github.com/Heinrichx26/multimodal-belly-freight-recovery/tree/1a04f9f6212e8ab29d994f1e64f14881accd9f6a).
